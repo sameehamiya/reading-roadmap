@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14251f">
+<title>Reading Roadmap 2027–2029</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14251f;--green:#1f4a39;--green2:#3a6b55;--sage:#e4ede6;--bg:#f6f4ef;--paper:#fffefb;--muted:#6a766f;--line:#e6e8e1;--gold:#b8924d;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1600px;margin:auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font:500 18px var(--serif);letter-spacing:.01em}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font:500 18px var(--serif)}
+.top-actions{display:flex;gap:10px}
+.top-actions a,.top-actions button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;color:var(--ink);font-size:12.5px;font-weight:500;cursor:pointer;transition:border-color .2s}
+.top-actions a:hover,.top-actions button:hover{border-color:var(--green2)}
+.top-actions .save-btn{background:var(--green);color:#fff;border-color:var(--green)}
+.top-actions .save-btn.saved{background:var(--green2);border-color:var(--green2)}
+.progress-box .save-btn{width:100%;margin-top:12px;border:0;background:var(--green);color:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s}
+.progress-box .save-btn.saved{background:var(--green2)}
+.save-note{font-size:11.5px;color:var(--muted);margin:8px 0 0;text-align:center}
+.topbar-bar{height:3px;background:var(--line)}
+.topbar-bar i{display:block;height:100%;width:0;background:var(--green2);transition:width .4s}
+.layout{max-width:1600px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px}
+.sidebar{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:16px 12px;background:var(--paper);border:1px solid var(--line);border-radius:20px}
+.side-label{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600;margin:4px 0 10px 10px}
+.phase-link{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:12px;font-size:13px;font-weight:500;color:#45564d;transition:background .2s}
+.phase-link span{width:26px;height:26px;border-radius:9px;background:var(--sage);display:grid;place-items:center;font-size:11px;color:var(--green);font-weight:600;flex-shrink:0}
+.phase-link small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.phase-link:hover,.phase-link.active{background:#eef3ee;color:var(--green)}
+.phase-link.active span{background:var(--green);color:#fff}
+.progress-box{margin:16px 4px 4px;padding:16px;background:var(--sage);border-radius:14px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.progress-track{height:6px;border-radius:20px;background:rgba(31,74,57,.14);margin-top:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .4s}
+.progress-caption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+main{min-width:0}
+.intro{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#14251f,#1f4a39);color:#fff;padding:56px 52px;margin-bottom:28px;box-shadow:0 24px 50px rgba(20,37,31,.16)}
+.intro:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-160px;box-shadow:0 0 0 40px rgba(255,255,255,.03),0 0 0 84px rgba(255,255,255,.02)}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:500;color:#c9dacd}
+.intro h1{font:400 clamp(36px,5vw,60px)/1.04 var(--serif);letter-spacing:-.015em;max-width:660px;margin:16px 0}
+.intro p{color:#d3ded6;max-width:580px;font-size:15px;margin:0 0 8px}
+.intro p.pace{font-size:13px;color:#aec2b5}
+.intro-stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:30px}
+.stat strong{display:block;font:400 32px/1.1 var(--serif)}
+.stat span{font-size:12px;color:#bccdc1}
+.intro-bar{position:relative;z-index:1;margin-top:26px;max-width:460px}
+.intro-bar .track{height:5px;border-radius:5px;background:rgba(255,255,255,.16);overflow:hidden}
+.intro-bar .track i{display:block;height:100%;width:0;background:#e7d8b9;border-radius:5px;transition:width .4s}
+.intro-bar p{font-size:12.5px;margin:9px 0 0;color:#d3ded6}
+.intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.primary-link,.secondary-link{padding:10px 18px;border-radius:999px;font-size:13px;font-weight:500}
+.primary-link{background:#efe3c8;color:#23382e}
+.secondary-link{border:1px solid rgba(255,255,255,.3);color:#fff}
+.section-heading h2{font:400 30px var(--serif);letter-spacing:-.01em;margin:34px 2px 4px}
+.section-heading p{font-size:13px;color:var(--muted);margin:0 2px}
+.search-wrap{display:flex;gap:12px;align-items:center;margin:16px 0 26px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--paper);outline:none;color:var(--ink);font-size:14px}
+.search-wrap input:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(58,107,85,.1)}
+.search-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.phase-section{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:28px;box-shadow:0 10px 30px rgba(20,37,31,.04)}
+.phase-hero{min-height:220px;background-color:#14251f;background-image:linear-gradient(90deg,rgba(16,35,28,.92),rgba(16,35,28,.6) 58%,rgba(16,35,28,.22)),var(--img);background-size:cover;background-position:center;display:flex;align-items:end;padding:32px 34px;color:#fff}
+.phase-hero-content{max-width:680px}
+.phase-kicker{font-size:12px;letter-spacing:.1em;font-weight:500;color:#ecdfc2}
+.phase-hero h2{font:400 clamp(26px,3.4vw,38px)/1.1 var(--serif);letter-spacing:-.01em;margin:8px 0}
+.phase-hero p{font-size:14px;color:#e2e9e3;max-width:600px;margin:0}
+.phase-meta{display:flex;gap:14px;align-items:baseline;padding:14px 32px;border-bottom:1px solid var(--line);font-size:12.5px;color:#56655c}
+.phase-meta .focus{font-weight:600;color:var(--green2)}
+.phase-meta .pcount{margin-left:auto;white-space:nowrap;font-weight:500;color:var(--green)}
+.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;padding:6px 32px 22px}
+.book{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid #eef0e9}
+.cover{height:134px;position:relative;border-radius:8px;overflow:hidden;background:var(--green);box-shadow:0 10px 22px rgba(20,37,31,.16),0 2px 4px rgba(20,37,31,.1)}
+.fb{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;background:linear-gradient(160deg,#2a5a47,#14251f);color:#efe3c8;font:400 14px/1.2 var(--serif)}
+.cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,filter .3s}
+.cimg.ok{opacity:1}
+.num{position:absolute;top:7px;left:7px;background:rgba(20,37,31,.8);color:#fff;border-radius:6px;padding:2px 6px;font-size:10.5px;font-weight:600}
+.badge{position:absolute;bottom:7px;left:7px;right:7px;background:var(--green);color:#fff;border-radius:6px;padding:3px;text-align:center;font-size:10.5px;font-weight:600;display:none}
+.book.done .badge{display:block}
+.book.done .cimg.ok{filter:grayscale(.7);opacity:.6}
+.info{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.info h3{font:500 20px/1.2 var(--serif);margin:0 0 3px}
+.book.done h3{color:#7a867f}
+.author{font-size:13px;color:var(--green2);font-weight:500;margin:0}
+.when{font-size:12px;color:var(--gold);font-weight:600;margin:2px 0 8px}
+.note{font-size:13px;line-height:1.5;color:#66736b;margin:0 0 12px}
+.check{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#4f5e55;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid #c3ccc5;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s;background:var(--paper)}
+.check input:hover{border-color:var(--green2)}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+.add-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin:0 0 28px;scroll-margin-top:96px}
+.add-panel h3{font:400 24px var(--serif);margin:0 0 4px}
+.add-panel>p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.add-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr 1.4fr auto;gap:10px}
+.add-grid input,.add-grid select,.pace-row input{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--ink);font-size:14px;outline:none;min-width:0;width:100%}
+.add-grid input:focus,.add-grid select:focus,.pace-row input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(58,107,85,.1)}
+.add-btn{border:0;background:var(--green);color:#fff;border-radius:12px;padding:0 22px;font-weight:500;font-size:14px;cursor:pointer}
+.add-btn:disabled{opacity:.6;cursor:default}
+.pace-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.pace-row label{display:flex;align-items:center;gap:8px}
+.pace-row input{width:78px;padding:8px 10px}
+#add-msg{color:var(--green2)}
+.rm{background:none;border:0;padding:0;margin-top:10px;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:900px){.add-grid{grid-template-columns:1fr 1fr}.add-btn{padding:12px}}
+@media(max-width:560px){.add-grid{grid-template-columns:1fr}}
+.phase-hero{position:relative}
+.pctl{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.pctl button{border:1px solid rgba(255,255,255,.35);background:rgba(20,37,31,.55);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;backdrop-filter:blur(6px)}
+.book{cursor:grab}.book.dragging{opacity:.4}
+.zone.over{background:var(--sage);outline:2px dashed var(--green2);outline-offset:-6px;border-radius:16px}
+.empty{grid-column:1/-1;color:var(--muted);font-size:14px;padding:26px 0;text-align:center;margin:0}
+.acts{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.mv{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;background:var(--paper);color:var(--muted);max-width:160px}
+.acts .rm{margin-top:0}
+.newphase{text-align:center;margin:8px 0 32px}
+.np{border:1px dashed var(--green2);background:none;color:var(--green);border-radius:14px;padding:14px 26px;font:500 14px var(--sans);cursor:pointer}
+.footer-tools{margin-top:12px;display:flex;gap:20px;justify-content:center}
+.footer-tools button{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+dialog{border:0;border-radius:20px;padding:26px;width:min(520px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.25);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(20,37,31,.45)}
+dialog h3{font:400 24px var(--serif);margin:0}
+dialog label{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg)}
+.pd-act{display:flex;gap:10px;margin-top:20px;align-items:center}.pd-act span{flex:1}
+.pd-act button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 16px;cursor:pointer;font:inherit}
+.pd-act .add-btn{background:var(--green);color:#fff;border:0}.pd-act .danger{color:#a33}
+.log-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:10px}
+.log-grid2{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.log-grid input,.log-grid2 input{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;outline:none;min-width:0;width:100%}
+.log-grid input:focus,.log-grid2 input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(58,107,85,.1)}
+.log-list{list-style:none;margin:16px 0 0;padding:0}
+.log-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.log-list b{font:500 18px var(--serif)}
+.la{margin-left:10px;color:var(--green2);font-size:13px}
+.ld{display:block;font-size:12px;color:var(--gold);font-weight:600}
+.log-list p{margin:4px 0 0;font-size:13px;color:#66736b}
+.lrm{background:none;border:0;padding:0;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.lempty{color:var(--muted);font-size:14px}
+@media(max-width:700px){.log-grid{grid-template-columns:1fr}}
+.note-panel{background:var(--sage);border-radius:22px;padding:28px 30px;margin:32px 0}
+.note-panel h3{font:400 26px var(--serif);margin:0 0 8px}
+.note-panel p{font-size:14px;color:#52625a;margin:0}
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.method{background:rgba(255,255,255,.72);border-radius:14px;padding:16px}
+.method b{display:block;font:500 17px var(--serif);margin-bottom:4px;color:var(--green)}
+.method span{font-size:13px;color:#68766e}
+.footer{text-align:center;padding:24px 10px;color:#7b867f;font-size:12px}
+.footer a{text-decoration:underline;text-underline-offset:3px}
+.hidden{display:none!important}
+@media(min-width:1500px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:10px}.side-label,.progress-box,.phase-link small{display:none}.phase-link{white-space:nowrap;flex-shrink:0}}
+@media(max-width:700px){.topbar-inner{padding:10px 16px}.top-actions a{display:none}.layout{padding:18px 14px 50px;gap:16px}.intro{padding:36px 26px;border-radius:20px}.phase-hero{min-height:190px;padding:24px}.phase-meta{padding:12px 20px;flex-wrap:wrap}.book-grid{grid-template-columns:1fr;padding:4px 20px 14px}.method-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{.pctl,.acts,.newphase,.footer-tools,.add-panel,.rm,.save-btn,.topbar,.sidebar,.search-wrap,.intro-actions,.check{display:none!important}.layout{display:block;padding:0}body{background:#fff}.phase-section{break-inside:avoid;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">R</span><span>The Reading Roadmap</span></a>
+    <div class="top-actions"><a href="#add">Add a book</a><a href="#log">Reading log</a><a href="#method">Reading method</a><button type="button" onclick="window.print()">Print plan</button><button type="button" id="auth-btn">Sign in to sync</button><button type="button" class="save-btn">Save progress</button></div>
+  </div>
+  <div class="topbar-bar"><i id="top-fill"></i></div>
+</header>
+<div class="layout" id="top">
+  <aside class="sidebar" id="side"><p class="side-label">Jump to a phase</p><div id="links"></div>
+    <div class="progress-box">
+      <div class="progress-top"><span>Your progress</span><span id="progress-number">0/33</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-caption" id="progress-caption"></div>
+      <button type="button" class="save-btn">Save progress</button>
+      <p class="save-note">Saved automatically</p>
+    </div>
+  </aside>
+  <main>
+    <section class="intro">
+      <span class="eyebrow">January 2027 – December 2029</span>
+      <h1>A three-year journey through ideas, power and history.</h1>
+      <p>A structured reading programme spanning philosophy, literature, political thought, psychology, South Asian history and warfare. Read carefully, question the arguments and form your own conclusions.</p>
+      <p class="pace">About one book a month, with philosophy first and a flex month in May 2028. If a month goes badly, move the next book back instead of rushing it.</p>
+      <div class="intro-stats">
+        <div class="stat"><strong id="tot-stat">33</strong><span>Books</span></div>
+        <div class="stat"><strong id="ph-stat">8</strong><span>Phases</span></div>
+        <div class="stat"><strong>3</strong><span>Years</span></div>
+        <div class="stat"><strong id="read-stat">0</strong><span>Read so far</span></div>
+      </div>
+      <div class="intro-bar"><div class="track"><i id="intro-fill"></i></div><p id="intro-caption"></p></div>
+      <div class="intro-actions"><a class="primary-link" id="begin" href="#phase-1">Begin with Phase 1</a><a class="secondary-link" href="#method">How to read this plan</a></div>
+    </section>
+    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below.</p></div>
+    <div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><span class="search-count" id="search-count">Showing 41 books</span></div>
+    <section class="add-panel" id="add">
+      <h3>Add your own book</h3>
+      <p>Pick a phase and it is added as optional, so the 33-book count stays the same. Reading time is worked out from the page count and your pace.</p>
+      <div class="add-grid">
+        <input id="ab-title" placeholder="Book title" aria-label="Book title" autocomplete="off">
+        <input id="ab-author" placeholder="Author (optional)" aria-label="Author" autocomplete="off">
+        <input id="ab-pages" type="number" min="1" placeholder="Pages (blank = look up)" aria-label="Number of pages">
+        <select id="ab-phase" aria-label="Phase"></select>
+        <button class="add-btn" id="ab-add" type="button">Add book</button>
+      </div>
+      <div class="pace-row"><label>My reading pace <input id="pace" type="number" min="1" value="20" aria-label="Pages per day"> pages a day</label><span id="add-msg" role="status"></span></div>
+    </section>
+    <div id="app"></div>
+    <section class="add-panel" id="log">
+      <h3>My reading log</h3>
+      <p>Write down books you have read, including ones outside this plan, with the date and a line on what stayed with you. If a title matches a book in your plan, it is ticked there too.</p>
+      <div class="log-grid"><input id="lg-title" list="bk" placeholder="Book title" aria-label="Book title" autocomplete="off"><input id="lg-author" placeholder="Author (optional)" aria-label="Author" autocomplete="off"><input id="lg-date" type="date" aria-label="Date finished"></div>
+      <div class="log-grid2"><input id="lg-note" placeholder="One line on what you took from it (optional)" aria-label="Note" autocomplete="off"><button class="add-btn" id="lg-add" type="button">Add to log</button></div>
+      <datalist id="bk"></datalist>
+      <div class="pace-row"><span id="log-count"></span><span id="lg-msg" role="status"></span></div>
+      <ul class="log-list" id="log-list"></ul>
+    </section>
+    <section class="note-panel" id="method">
+      <h3>How to read each book</h3>
+      <p>The aim is not to finish quickly. Use these four lenses to develop comprehension, critical thinking and independent judgement.</p>
+      <div class="method-grid">
+        <div class="method"><b>Understand</b><span>Identify the author’s central argument and key ideas.</span></div>
+        <div class="method"><b>Examine</b><span>Look at assumptions, evidence and historical context.</span></div>
+        <div class="method"><b>Challenge</b><span>Find weaknesses and consider alternative explanations.</span></div>
+        <div class="method"><b>Reflect</b><span>Write what you agree or disagree with, and why.</span></div>
+      </div>
+    </section>
+    <div class="footer">Covers come from <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a> and phase photographs from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>. Progress is saved on this device and, once you sign in, to your account.<br>The timeline is flexible. Exams and studies come first.<div class="footer-tools"><button id="export" type="button">Export backup</button><button id="reset" type="button">Reset to original plan</button></div></div>
+  </main>
+</div>
+<dialog id="pd"><h3 id="pd-title">New phase</h3>
+<label>Name<input id="pf-t" autocomplete="off"></label>
+<label>Dates<input id="pf-w" placeholder="e.g. June – August 2027" autocomplete="off"></label>
+<label>Description<textarea id="pf-d" rows="3"></textarea></label>
+<label>Key themes<input id="pf-k" placeholder="e.g. Justice · Power · Faith" autocomplete="off"></label>
+<label>Photo link (optional)<input id="pf-i" placeholder="https://…" autocomplete="off"></label>
+<div class="pd-act"><button id="pd-del" type="button" class="danger" hidden>Delete phase</button><span></span><button id="pd-cancel" type="button">Cancel</button><button id="pd-save" type="button" class="add-btn">Save</button></div></dialog>
+<script type="module">
+// 1) Paste your Firebase web app settings here (see setup steps). Leave empty to save on this device only.
+const firebaseConfig = {
+  apiKey: "AIzaSyBcTy5HNYW1usFFkVnwHGtidtd1DSH9wXQ",
+  authDomain: "reading-roadmap.firebaseapp.com",
+  projectId: "reading-roadmap",
+  appId: "1:767922696715:web:676959ce8d7d83b8fe8d0e",
+};
+const U=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1400&q=85";
+const PH=[
+{t:"Introduction to Philosophy",w:"January – March 2027",s:"Jan–Mar 2027",d:"Begin with the big questions: reality, knowledge, justice, virtue and how philosophical ideas develop.",k:"Philosophical questioning · Justice · Self-discipline",i:"photo-1507842217343-583bb7270b66",b:[
+["Sophie’s World","Jostein Gaarder","Jan 2027","Your opening book. A guided journey through the history of philosophy."],
+["The Republic","Plato","Feb 2027","Justice, the ideal state, education, truth and political authority."],
+["Meditations","Marcus Aurelius","Mar 2027","Stoic reflections on judgement, conduct, emotions and responsibility."]]},
+{t:"Society and the Individual",w:"April – May 2027",s:"Apr–May 2027",d:"Social class, ambition, inequality and revolution. Kept light for exam season.",k:"Social class · Ambition · Revolution · Human relationships",i:"photo-1519682337058-a94d519337bc",b:[
+["Great Expectations","Charles Dickens","Apr 2027","Ambition, social class, personal development and expectations."],
+["A Tale of Two Cities","Charles Dickens","May 2027","Revolution, inequality, sacrifice and the human cost of upheaval."]]},
+{t:"Nietzsche and the Examination of Values",w:"June – August 2027",s:"Jun–Aug 2027",d:"Where values come from and how inherited assumptions can be challenged. Placed early so it follows straight on from the first philosophy phase.",k:"Morality · Perspective · Values · Critique",i:"photo-1455390582262-044cdead277a",b:[
+["Twilight of the Idols","Friedrich Nietzsche","Jun 2027","A concise critical examination of established philosophical assumptions."],
+["Beyond Good and Evil","Friedrich Nietzsche","Jul 2027","Truth, morality, perspective and the assumptions behind philosophy."],
+["On the Genealogy of Morality","Friedrich Nietzsche","Aug 2027","The historical and psychological origins of moral values."]]},
+{t:"Political Power and Ambition",w:"September 2027 – May 2028",s:"Sep 2027–May 2028",d:"Political realism, propaganda, legitimacy and dynastic conflict. Ends with a flex month in May 2028.",k:"Political realism · Propaganda · Legitimacy · Dynasties",i:"photo-1524995997946-a1c2e315a42f",b:[
+["The Prince","Niccolò Machiavelli","Sep 2027","Leadership, statecraft, power and political necessity."],
+["1984","George Orwell","Sep 2027","Totalitarianism, surveillance, propaganda and control over truth."],
+["A Game of Thrones","George R. R. Martin","Oct 2027","Power, succession, loyalty and competing claims to legitimacy."],
+["A Clash of Kings","George R. R. Martin","Nov 2027","Competing rulers, alliances, conflict and political calculation."],
+["A Storm of Swords","George R. R. Martin","Dec 2027 – Jan 2028","The costs of ambition, loyalty, revenge and political choices."],
+["A Feast for Crows","George R. R. Martin","Feb 2028","The political and social consequences of war and unstable institutions."],
+["A Dance with Dragons","George R. R. Martin","Mar – Apr 2028","Governance, legitimacy, leadership and the difficulty of ruling."]]},
+{t:"Psychology and Human Nature",w:"June – October 2028",s:"Jun–Oct 2028",d:"Alienation, guilt, conscience, faith, free will and the stories people tell themselves.",k:"Identity · Alienation · Conscience · Faith · Free will",i:"photo-1476275466078-4007374efbeda",b:[
+["The Metamorphosis","Franz Kafka","Jun 2028","Alienation, identity, family relationships and social belonging."],
+["The Trial","Franz Kafka","Jun 2028","Guilt, bureaucracy and the individual facing opaque institutions."],
+["White Nights","Fyodor Dostoevsky","Jul 2028","Loneliness, imagination, attachment and human longing."],
+["Notes from Underground","Fyodor Dostoevsky","Jul 2028","Self-consciousness, contradiction, resentment and irrational behaviour."],
+["Crime and Punishment","Fyodor Dostoevsky","Aug 2028","Moral justification, guilt, conscience and redemption."],
+["The Brothers Karamazov","Fyodor Dostoevsky","Sep – Oct 2028","Faith, reason, morality, free will, suffering and responsibility."]]},
+{t:"South Asian History and Partition",w:"November 2028 – April 2029",s:"Nov 2028–Apr 2029",d:"The subcontinent, colonial power, the end of Mughal rule and the Pakistan movement.",k:"Colonialism · Empire · Pakistan movement · Partition",i:"photo-1561361513-2d000a50f0dc",b:[
+["India: A History","John Keay","Nov 2028","A broad historical foundation for understanding the subcontinent."],
+["The Anarchy","William Dalrymple","Dec 2028","The East India Company and the transformation of political authority."],
+["The Last Mughal","William Dalrymple","Jan 2029","The Mughal world, 1857 and the end of an imperial order."],
+["The Struggle for Pakistan","Ayesha Jalal","Feb 2029","The political and historical struggle surrounding Pakistan’s creation."],
+["The Sole Spokesman","Ayesha Jalal","Mar 2029","Muslim politics, Jinnah, constitutional negotiations and the Pakistan movement."],
+["Freedom at Midnight","Larry Collins and Dominique Lapierre","Apr 2029","A narrative account of independence and Partition. Read it beside other interpretations."]]},
+{t:"Warfare and Ancient History",w:"May – October 2029",s:"May–Oct 2029",d:"Conflict through political objectives, state behaviour, historical evidence and theories of war.",k:"Ancient societies · State power · Strategy · War",i:"photo-1461360370896-922624d12aa1",b:[
+["The Histories","Herodotus","May – Jun 2029","Ancient societies, conflict, culture and historical narration."],
+["The Peloponnesian War","Thucydides","Jul – Aug 2029","Power politics, strategic calculation and the behaviour of states."],
+["The Art of War","Sun Tzu","Sep 2029","A classic text on strategic thinking and the link between conflict and planning."],
+["On War","Carl von Clausewitz","Sep – Oct 2029","War, political objectives, uncertainty and the limits of strategic theory."]]},
+{t:"Return to Westeros",w:"November – December 2029",s:"Nov–Dec 2029",d:"Back to the fictional world, with a stronger framework for dynasties, succession and legitimacy.",k:"Dynastic history · Succession · Historical narratives",i:"photo-1518709268805-4e9042af9f23",b:[
+["A Knight of the Seven Kingdoms","George R. R. Martin","Nov 2029","Stories of knighthood, duty and social order."],
+["Fire & Blood","George R. R. Martin","Nov – Dec 2029","A fictional dynastic history of succession, power and historical narration."]]}
+];
+const SH=[
+["Toba Tek Singh","Saadat Hasan Manto","Short stories of Partition, madness and the absurdity of borders."],
+["The Reconstruction of Religious Thought in Islam","Muhammad Iqbal","Selfhood, reason, religion and modern thought from Pakistan’s poet-philosopher."],
+["The Myth of Sisyphus","Albert Camus","Absurdism and how to live without easy answers. Pairs well with Dostoevsky and Nietzsche."],
+["Man’s Search for Meaning","Viktor E. Frankl","Suffering, purpose and the freedom to choose one’s response."],
+["The Muqaddimah","Ibn Khaldun","An early theory of states, power and social cohesion. Selected chapters are enough."],
+["How to Read a Book","Mortimer J. Adler","A short guide to reading actively, which suits your four-lens method."],
+["Thinking, Fast and Slow","Daniel Kahneman","How judgement and bias work. A good companion to the psychology phase."],
+["The Pragmatic Programmer","David Thomas and Andrew Hunt","Practical habits for software work, useful for your testing path."]];
+const SHP=[200,200,120,165,200,400,500,350],DEFIMG="photo-1481627834876-b7833e8f5570";
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const key=t=>t.replace(/’/g,"'"),pad=n=>String(n).padStart(2,"0"),rid=()=>Math.random().toString(36).slice(2,9);
+const SK="reading-roadmap-state-v2",CK="reading-roadmap-covers";
+const DEF=()=>{let n=0;return{u:0,pace:20,saved:{},phases:PH.map((p,i)=>({id:"p"+(i+1),t:p.t,w:p.w,s:p.s,d:p.d,k:p.k,i:p.i,b:p.b.map(b=>({id:"b"+(++n),t:b[0],a:b[1],w:b[2],n:b[3]}))})),shelf:SH.map((b,i)=>({id:"s"+(i+1),t:b[0],a:b[1],w:"Anytime",n:b[2],pg:SHP[i],est:1})),log:[]}};
+let state=null,covers={};
+try{state=JSON.parse(localStorage.getItem(SK))}catch(e){}
+try{covers=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
+if(!state||!state.phases){
+  state=DEF();
+  try{ // bring over anything saved by the earlier version
+    state.saved=JSON.parse(localStorage.getItem("reading-roadmap-2027-2029-progress")||"{}");
+    state.pace=parseInt(localStorage.getItem("reading-roadmap-pace"),10)||20;
+    JSON.parse(localStorage.getItem("reading-roadmap-custom")||"[]").forEach(c=>{
+      const dest=c.phase==="shelf"||!state.phases[c.phase-1]?state.shelf:state.phases[c.phase-1].b;
+      dest.push({id:"c"+rid(),t:c.title,a:c.author,w:dest===state.shelf?"Anytime":"",n:"",pg:c.pages,est:c.est,c:1});
+    });
+  }catch(e){}
+}
+state.log=state.log||[];
+const fmt=d=>d<=10?d+(d===1?" day":" days"):d<=45?"about "+Math.max(2,Math.round(d/7))+" weeks":"about "+(Math.round(d/15)/2)+" months";
+const days=b=>Math.max(1,Math.ceil((b.pg||0)/state.pace));
+const imgOf=p=>/^https?:/.test(p.i)?p.i:U(p.i);
+const find=id=>{for(const p of state.phases){const i=p.b.findIndex(b=>b.id===id);if(i>-1)return{list:p.b,i}}const i=state.shelf.findIndex(b=>b.id===id);return i>-1?{list:state.shelf,i}:null};
+const isDone=b=>!!state.saved[key(b.t)];
+let ref=null,F=null,Au=null,auth=null,db=null,pt=null,so=null;
+const nowT=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const note=t=>document.querySelectorAll(".save-note").forEach(n=>{n.textContent=t});
+const saveLocal=()=>{try{localStorage.setItem(SK,JSON.stringify(state));return true}catch(e){return false}};
+async function push(){try{await F.setDoc(ref,{data:JSON.stringify(state),updated:state.u});note("Synced at "+nowT())}catch(e){note("Saved on this device. Sync failed ("+(e.code||"error")+").")}}
+function persist(manual){
+  state.u=Date.now();const ok=saveLocal();
+  if(ref){note("Syncing…");clearTimeout(pt);pt=setTimeout(push,manual?0:600)}else note(ok?"Saved on this device at "+nowT():"Couldn’t save in this browser.");
+}
+function renderAll(){
+  let n=0;
+  const opts=cur=>state.phases.map((p,i)=>`<option value="${p.id}"${cur===p.id?" disabled":""}>Phase ${i+1}: ${esc(p.t)}</option>`).join("")+`<option value="shelf"${cur==="shelf"?" disabled":""}>Optional shelf</option>`;
+  const card=(b,w,num)=>{
+    const sh=w==="shelf",k=key(b.t),when=b.w&&b.w!=="Anytime"?b.w:(b.pg?(sh?"Optional · ":"")+fmt(days(b)):"Anytime");
+    const nt=b.c?`Added by you. ${b.est?"Estimated at "+b.pg:b.pg} pages at ${state.pace} pages a day.`:(b.n||"");
+    return `<article class="book" draggable="true" data-id="${b.id}" data-title="${esc(b.t.toLowerCase())}" data-author="${esc((b.a||"").toLowerCase())}"><div class="cover"><div class="fb"><span>${esc(b.t)}</span></div><img class="cimg" alt="Cover of ${esc(b.t)}" data-t="${esc(k)}" data-a="${esc(b.a||"")}"><span class="num">${num}</span><span class="badge">Read</span></div><div class="info"><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p><p class="when">${esc(when)}</p><p class="note">${esc(nt)}</p><label class="check"><input type="checkbox" data-book="${esc(k)}"${state.saved[k]?" checked":""}><span>Mark as completed</span></label><div class="acts"><select class="mv" aria-label="Move ${esc(b.t)}"><option value="">Move to…</option>${opts(w)}</select>${b.c?`<button class="rm" type="button" data-id="${b.id}">Remove</button>`:""}</div></div></article>`;
+  };
+  const sec=(p,i)=>`<section class="phase-section" id="ph-${p.id}"><div class="phase-hero" style="--img:url('${esc(imgOf(p).replace(/'/g,"%27"))}')"><div class="pctl"><button type="button" data-act="up" data-id="${p.id}" aria-label="Move phase up">↑</button><button type="button" data-act="down" data-id="${p.id}" aria-label="Move phase down">↓</button><button type="button" data-act="edit" data-id="${p.id}">Edit</button></div><div class="phase-hero-content"><span class="phase-kicker">Phase ${pad(i+1)}${p.w?" · "+esc(p.w):""}</span><h2>${esc(p.t)}</h2><p>${esc(p.d||"")}</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>${esc(p.k||"")}</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="${p.id}">${p.b.map(b=>card(b,p.id,pad(++n))).join("")||'<p class="empty">Drag a book here, or use “Move to…” on any book.</p>'}</div></section>`;
+  const shelf=`<section class="phase-section" id="shelf"><div class="phase-hero" style="--img:url('${U(DEFIMG)}')"><div class="phase-hero-content"><span class="phase-kicker">Optional · Anytime</span><h2>Optional shelf</h2><p>Extra reading for a month that goes well. These don’t count toward your total until you move them into a phase.</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>South Asian voices · Existentialism · Political thought · Thinking · Craft</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="shelf">${state.shelf.map(b=>card(b,"shelf","+")).join("")||'<p class="empty">Nothing here yet. Add a book above.</p>'}</div></section>`;
+  $("links").innerHTML=state.phases.map((p,i)=>`<a class="phase-link" href="#ph-${p.id}"><span>${pad(i+1)}</span><div>${esc(p.t)}<small>${esc(p.s||p.w||"")}</small></div></a>`).join("")+`<a class="phase-link" href="#shelf"><span>+</span><div>Optional shelf<small>Anytime</small></div></a><a class="phase-link" href="#log"><span>✓</span><div>My reading log<small>Books you’ve read</small></div></a>`;
+  $("app").innerHTML=state.phases.map(sec).join("")+shelf+`<div class="newphase"><button class="np" id="np" type="button">+ Create a new phase</button></div>`;
+  $("ab-phase").innerHTML=state.phases.map((p,i)=>`<option value="${p.id}">Phase ${i+1}: ${esc(p.t)}</option>`).join("")+`<option value="shelf" selected>Optional shelf</option>`;
+  $("pace").value=state.pace;$("ph-stat").textContent=state.phases.length;
+  $("begin").href="#"+(state.phases[0]?"ph-"+state.phases[0].id:"shelf");
+  update();applySearch();renderLog();
+  document.querySelectorAll(".cimg").forEach(i=>co.observe(i));
+  so&&so.disconnect();
+  so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".phase-link").forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-25% 0px -65% 0px"});
+  document.querySelectorAll(".phase-section").forEach(s=>so.observe(s));
+}
+function update(){
+  const books=state.phases.flatMap(p=>p.b),tot=books.length,done=books.filter(isDone).length,next=books.find(b=>!isDone(b));
+  document.querySelectorAll(".book").forEach(c=>{const on=c.querySelector(".check input").checked;c.classList.toggle("done",on);c.querySelector(".check span").textContent=on?"Completed":"Mark as completed"});
+  state.phases.forEach(p=>{const s=$("ph-"+p.id);if(!s)return;const ad=p.b.filter(b=>b.c);s.querySelector(".pcount").textContent=p.b.filter(isDone).length+" of "+p.b.length+" read"+(ad.length?" · +"+ad.length+" added, "+fmt(ad.reduce((a,b)=>a+days(b),0)):"")});
+  $("shelf").querySelector(".pcount").textContent=state.shelf.filter(isDone).length+" of "+state.shelf.length+" read";
+  const pct=(tot?Math.round(done/tot*100):0)+"%",cap=!tot?"Add a book to a phase to begin.":done===tot?"Roadmap complete. Excellent work.":(tot-done)+" to go. Up next: "+next.t;
+  $("progress-number").textContent=done+"/"+tot;$("read-stat").textContent=done;$("tot-stat").textContent=tot;
+  $("progress-fill").style.width=$("top-fill").style.width=$("intro-fill").style.width=pct;
+  $("progress-caption").textContent=cap;$("intro-caption").textContent=pct+" complete. "+cap;
+}
+function applySearch(){
+  const q=$("book-search").value.trim().toLowerCase();let v=0;
+  document.querySelectorAll(".book").forEach(c=>{const show=!q||c.textContent.toLowerCase().includes(q);c.classList.toggle("hidden",!show);if(show)v++});
+  document.querySelectorAll(".phase-section").forEach(s=>s.classList.toggle("hidden",!!q&&!s.querySelector(".book:not(.hidden)")));
+  $("search-count").textContent="Showing "+v+" books";
+}
+function move(id,to,before){
+  if(id===before)return;const f=find(id);if(!f)return;
+  const dest=to==="shelf"?state.shelf:(state.phases.find(p=>p.id===to)||{}).b;if(!dest)return;
+  const b=f.list.splice(f.i,1)[0];
+  if(to!=="shelf"&&b.w==="Anytime")b.w="";if(to==="shelf"&&!b.w)b.w="Anytime";
+  const j=before?dest.findIndex(x=>x.id===before):-1;j>-1?dest.splice(j,0,b):dest.push(b);
+  persist();renderAll();
+}
+let drag=null;
+const zoneOf=e=>e.target.closest?e.target.closest(".zone"):null;
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".book");if(!c)return;drag=c.dataset.id;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",drag)});
+document.addEventListener("dragend",()=>{drag=null;document.querySelectorAll(".dragging,.over").forEach(x=>x.classList.remove("dragging","over"))});
+document.addEventListener("dragover",e=>{const z=zoneOf(e);if(!z||!drag)return;e.preventDefault();document.querySelectorAll(".over").forEach(x=>{if(x!==z)x.classList.remove("over")});z.classList.add("over")});
+document.addEventListener("drop",e=>{const z=zoneOf(e);if(!z||!drag)return;e.preventDefault();const t=e.target.closest(".book");move(drag,z.dataset.zone,t?t.dataset.id:null)});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.matches(".check input")){const k=t.dataset.book;t.checked?state.saved[k]=1:delete state.saved[k];persist();update()}
+  else if(t.matches(".mv")){if(t.value)move(t.closest(".book").dataset.id,t.value,null)}
+  else if(t.id==="pace"){state.pace=Math.max(1,parseInt(t.value,10)||20);persist();renderAll()}
+});
+// phases
+let editing=null;
+function openPhase(id){
+  editing=id;const p=id?state.phases.find(x=>x.id===id):{};
+  $("pd-title").textContent=id?"Edit phase":"New phase";
+  $("pf-t").value=p.t||"";$("pf-w").value=p.w||"";$("pf-d").value=p.d||"";$("pf-k").value=p.k||"";$("pf-i").value=/^https?:/.test(p.i||"")?p.i:"";
+  $("pd-del").hidden=!id;$("pd").showModal();
+}
+$("pd-cancel").onclick=()=>$("pd").close();
+$("pd-save").onclick=()=>{
+  const t=$("pf-t").value.trim();if(!t)return $("pf-t").focus();
+  const v=$("pf-i").value.trim(),w=$("pf-w").value.trim(),f={t,w,s:w,d:$("pf-d").value.trim(),k:$("pf-k").value.trim()};
+  if(editing){const p=state.phases.find(x=>x.id===editing);Object.assign(p,f);if(/^https?:/.test(v))p.i=v}
+  else state.phases.push({id:"u"+rid(),...f,i:/^https?:/.test(v)?v:DEFIMG,b:[]});
+  $("pd").close();persist();renderAll();
+};
+$("pd-del").onclick=()=>{
+  const p=state.phases.find(x=>x.id===editing);if(!p||!confirm("Delete this phase? Its books move to the Optional shelf."))return;
+  p.b.forEach(b=>{if(!b.w)b.w="Anytime"});state.shelf.push(...p.b);state.phases=state.phases.filter(x=>x!==p);
+  $("pd").close();persist();renderAll();
+};
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("[data-act],#np,.rm");if(!el)return;
+  if(el.id==="np")return openPhase(null);
+  if(el.classList.contains("rm")){
+    const f=find(el.dataset.id);if(f){delete state.saved[key(f.list[f.i].t)];f.list.splice(f.i,1)}
+    persist();return renderAll();
+  }
+  const i=state.phases.findIndex(p=>p.id===el.dataset.id),act=el.dataset.act;
+  if(act==="edit")return openPhase(el.dataset.id);
+  const j=act==="up"?i-1:i+1;if(i<0||j<0||j>=state.phases.length)return;
+  [state.phases[i],state.phases[j]]=[state.phases[j],state.phases[i]];persist();renderAll();
+});
+// adding books
+const msg=t=>{$("add-msg").textContent=t};
+async function lookup(title,author){
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
+    const r=await fetch("https://openlibrary.org/search.json?limit=5&fields=number_of_pages_median&title="+encodeURIComponent(title)+(author?"&author="+encodeURIComponent(author):""),{signal:ctl.signal});
+    clearTimeout(to);const d=((await r.json()).docs||[]).find(x=>x.number_of_pages_median);return d?d.number_of_pages_median:0;
+  }catch(e){return 0}
+}
+async function addBook(){
+  const title=$("ab-title").value.trim(),author=$("ab-author").value.trim();let pages=parseInt($("ab-pages").value,10)||0,est=0;
+  if(!title)return msg("Enter a book title first.");
+  if([...state.phases.flatMap(p=>p.b),...state.shelf].some(b=>key(b.t).toLowerCase()===key(title).toLowerCase()))return msg("That book is already on your list.");
+  const btn=$("ab-add");btn.disabled=true;btn.textContent="Adding…";
+  if(!pages){msg("Looking up the page count…");pages=await lookup(title,author);if(!pages){pages=300;est=1}}
+  const to=$("ab-phase").value,dest=to==="shelf"?state.shelf:(state.phases.find(p=>p.id===to)||{b:state.shelf}).b;
+  dest.push({id:"c"+rid(),t:title,a:author,w:dest===state.shelf?"Anytime":"",n:"",pg:pages,est,c:1});
+  ["ab-title","ab-author","ab-pages"].forEach(i=>{$(i).value=""});
+  btn.disabled=false;btn.textContent="Add book";
+  msg(est?"Added. I couldn’t find the page count, so I assumed 300 pages. Enter the pages for an exact time.":"Added.");
+  persist();renderAll();
+}
+$("ab-add").addEventListener("click",addBook);
+["ab-title","ab-author","ab-pages"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")addBook()}));
+$("book-search").addEventListener("input",applySearch);
+document.querySelectorAll(".save-btn").forEach(b=>b.addEventListener("click",()=>{
+  persist(true);
+  document.querySelectorAll(".save-btn").forEach(x=>{x.textContent="Saved ✓";x.classList.add("saved");clearTimeout(x._t);x._t=setTimeout(()=>{x.textContent="Save progress";x.classList.remove("saved")},1800)});
+}));
+$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,1)],{type:"application/json"}));a.download="reading-roadmap-backup.json";a.click()};
+$("reset").onclick=()=>{if(!confirm("Reset everything to the original plan? Your added books, phases and progress will be cleared."))return;state=DEF();persist();renderAll()};
+function renderLog(){
+  const L=[...state.log].sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+  $("log-count").textContent=L.length+(L.length===1?" book":" books")+" logged";
+  $("log-list").innerHTML=L.map(e=>`<li><div><b>${esc(e.t)}</b>${e.a?`<span class="la">${esc(e.a)}</span>`:""}<span class="ld">${e.d?new Date(e.d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}</span>${e.n?`<p>${esc(e.n)}</p>`:""}</div><button class="lrm" type="button" data-lid="${e.id}">Remove</button></li>`).join("")||'<li class="lempty">Nothing logged yet.</li>';
+  $("bk").innerHTML=[...state.phases.flatMap(p=>p.b),...state.shelf].map(b=>`<option value="${esc(b.t)}">`).join("");
+}
+function addLog(){
+  const t=$("lg-title").value.trim();if(!t){$("lg-msg").textContent="Enter the book title first.";return}
+  state.log.push({id:"l"+rid(),t,a:$("lg-author").value.trim(),d:$("lg-date").value,n:$("lg-note").value.trim()});
+  const m=[...state.phases.flatMap(p=>p.b),...state.shelf].find(b=>key(b.t).toLowerCase()===key(t).toLowerCase());
+  if(m)state.saved[key(m.t)]=1;
+  ["lg-title","lg-author","lg-note"].forEach(i=>{$(i).value=""});
+  $("lg-msg").textContent=m?"Logged, and ticked in your plan.":"Logged.";
+  persist();renderAll();
+}
+$("lg-add").addEventListener("click",addLog);
+["lg-title","lg-author","lg-note"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")addLog()}));
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lrm");if(!b)return;state.log=state.log.filter(x=>x.id!==b.dataset.lid);persist();renderLog()});
+// covers
+function setCover(img,id){img.onload=()=>img.classList.add("ok");img.src="https://covers.openlibrary.org/b/id/"+id+"-M.jpg"}
+const co=new IntersectionObserver(es=>es.forEach(async e=>{
+  if(!e.isIntersecting)return;const img=e.target;co.unobserve(img);const t=img.dataset.t;
+  if(covers[t])return setCover(img,covers[t]);
+  try{
+    const r=await fetch("https://openlibrary.org/search.json?limit=6&fields=cover_i&title="+encodeURIComponent(t)+"&author="+encodeURIComponent(img.dataset.a.split(" and ")[0]));
+    const d=((await r.json()).docs||[]).find(x=>x.cover_i);
+    if(d){covers[t]=d.cover_i;try{localStorage.setItem(CK,JSON.stringify(covers))}catch(e){}setCover(img,d.cover_i)}
+  }catch(e){}
+}),{rootMargin:"200px"});
+// cloud sync (Firebase)
+const authBtn=$("auth-btn");
+async function initCloud(){
+  if(!FB.projectId)return note("Saving on this device. Cloud sync isn’t set up yet.");
+  try{
+    const base="https://www.gstatic.com/firebasejs/10.12.2/";
+    const m=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+    Au=m[1];F=m[2];auth=Au.getAuth(m[0].initializeApp(FB));db=F.getFirestore(auth.app);
+    let unsub=null;
+    Au.onAuthStateChanged(auth,u=>{
+      authBtn.textContent=u?"Sign out":"Sign in to sync";
+      unsub&&unsub();unsub=null;ref=null;
+      if(!u)return note("Saving on this device. Sign in to sync across devices.");
+      note("Connecting…");ref=F.doc(db,"roadmap",u.uid);
+      unsub=F.onSnapshot(ref,snap=>{
+        if(snap.metadata.hasPendingWrites)return;
+        const r=snap.exists()?snap.data():null;
+        if(r&&r.updated>state.u){try{state=JSON.parse(r.data);state.log=state.log||[]}catch(e){return}saveLocal();renderAll();note("Synced at "+nowT())}
+        else if(!r||state.u>r.updated)push();
+        else note("Synced at "+nowT());
+      },e=>note("Sync error ("+(e.code||"unknown")+")."));
+    });
+  }catch(e){note("Cloud sync unavailable. Saving on this device.")}
+}
+authBtn.addEventListener("click",async()=>{
+  if(!auth)return alert("Cloud sync isn’t set up yet. Paste your Firebase settings at the top of the script.");
+  try{auth.currentUser?await Au.signOut(auth):await Au.signInWithPopup(auth,new Au.GoogleAuthProvider())}catch(e){note("Sign-in failed ("+(e.code||"error")+").")}
+});
+{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("lg-date").value=d.toISOString().slice(0,10)}
+renderAll();initCloud();
+</script>
+</body>
+</html>
