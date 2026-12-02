@@ -125,6 +125,14 @@ main{min-width:0}
 .np{border:1px dashed var(--green2);background:none;color:var(--green);border-radius:14px;padding:14px 26px;font:500 14px var(--sans);cursor:pointer}
 .footer-tools{margin-top:12px;display:flex;gap:20px;justify-content:center}
 .footer-tools button{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.footer-tools #reset{color:#9a5146;font-weight:600}
+.confirm-dialog{width:min(440px,calc(100vw - 32px));padding:30px;border:1px solid rgba(20,37,31,.08);border-radius:18px}
+.confirm-dialog h3{font:500 25px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
+.confirm-dialog p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.confirm-dialog .confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.confirm-dialog .confirm-actions button{border:1px solid var(--line);border-radius:10px;padding:10px 17px;background:var(--paper);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.confirm-dialog .confirm-actions .confirm-reset{background:#a94f43;border-color:#a94f43;color:#fff}
+.confirm-dialog .confirm-actions button:focus-visible{outline:3px solid rgba(58,107,85,.28);outline-offset:2px}
 dialog{border:0;border-radius:20px;padding:26px;width:min(520px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.25);background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(20,37,31,.45)}
 dialog h3{font:400 24px var(--serif);margin:0}
@@ -138,6 +146,11 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 .log-grid input,.log-grid2 input{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;outline:none;min-width:0;width:100%}
 .log-grid input:focus,.log-grid2 input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(58,107,85,.1)}
 .log-list{list-style:none;margin:16px 0 0;padding:0}
+.log-import{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.log-import button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:9px 15px;font:500 12.5px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.log-import button:hover{border-color:var(--green2);background:#f2f6f1}
+.log-import small{font-size:12px;color:var(--muted)}
+.log-import-status{font-size:12px;color:var(--green2);width:100%;min-height:1em}
 .log-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .log-list b{font:500 18px var(--serif)}
 .la{margin-left:10px;color:var(--green2);font-size:13px}
@@ -218,6 +231,12 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       <div class="log-grid2"><input id="lg-note" placeholder="One line on what you took from it (optional)" aria-label="Note" autocomplete="off"><button class="add-btn" id="lg-add" type="button">Add to log</button></div>
       <datalist id="bk"></datalist>
       <div class="pace-row"><span id="log-count"></span><span id="lg-msg" role="status"></span></div>
+      <div class="log-import">
+        <button type="button" id="import-json-btn">Upload books from JSON</button>
+        <input type="file" id="import-json-file" accept=".json,application/json" hidden>
+        <small>Import a JSON list of books or a Reading Roadmap backup. Existing entries are kept. Format: [{ "title": "Book", "author": "Author", "completionDate": "2026-12-02", "note": "Optional" }]</small>
+        <span class="log-import-status" id="import-json-status" role="status" aria-live="polite"></span>
+      </div>
       <ul class="log-list" id="log-list"></ul>
     </section>
     <section class="note-panel" id="method">
@@ -230,9 +249,17 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
         <div class="method"><b>Reflect</b><span>Write what you agree or disagree with, and why.</span></div>
       </div>
     </section>
-    <div class="footer">Covers come from <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a> and phase photographs from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>. Progress is saved on this device and, once you sign in, to your account.<br>The timeline is flexible. Exams and studies come first.<div class="footer-tools"><button id="export" type="button">Export backup</button><button id="reset" type="button">Reset to original plan</button></div></div>
+    <div class="footer">Covers come from <a href="https://openlibrary.org/" target="_blank" rel="noopener">Open Library</a> and phase photographs from <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>. Progress is saved on this device and, once you sign in, to your account.<br>The timeline is flexible. Exams and studies come first.<div class="footer-tools"><button id="export" type="button">Export backup</button><button id="reset" type="button">Reset all choices</button></div></div>
   </main>
 </div>
+<dialog id="reset-dialog" class="confirm-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+  <h3 id="reset-title">Reset all choices?</h3>
+  <p id="reset-description">This will restore the original reading plan and clear your completed-book selections, added books and phases, reading log, and reading pace. This action cannot be undone. Export a backup first if you want to keep a copy.</p>
+  <div class="confirm-actions">
+    <button id="reset-cancel" type="button">Cancel</button>
+    <button id="reset-confirm" class="confirm-reset" type="button">Reset all</button>
+  </div>
+</dialog>
 <dialog id="pd"><h3 id="pd-title">New phase</h3>
 <label>Name<input id="pf-t" autocomplete="off"></label>
 <label>Dates<input id="pf-w" placeholder="e.g. June – August 2027" autocomplete="off"></label>
@@ -499,9 +526,28 @@ document.querySelectorAll(".save-btn").forEach(b=>b.addEventListener("click",()=
   document.querySelectorAll(".save-btn").forEach(x=>{x.textContent="Saved ✓";x.classList.add("saved");clearTimeout(x._t);x._t=setTimeout(()=>{x.textContent="Save progress";x.classList.remove("saved")},1800)});
 }));
 $("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,1)],{type:"application/json"}));a.download="reading-roadmap-backup.json";a.click()};
-$("reset").onclick=()=>{if(!confirm("Reset everything to the original plan? Your added books, phases and progress will be cleared."))return;state=DEF();persist();renderAll()};
+const resetDialog=$("reset-dialog");
+$("reset").addEventListener("click",()=>resetDialog.showModal());
+$("reset-cancel").addEventListener("click",()=>resetDialog.close());
+$("reset-confirm").addEventListener("click",()=>{
+  state=DEF();
+  resetDialog.close();
+  persist(true);
+  renderAll();
+  note(activeUid?"Original roadmap restored. Saving reset to your Google account…":"Original roadmap restored on this device.");
+});
+resetDialog.addEventListener("click",e=>{if(e.target===resetDialog)resetDialog.close()});
 function renderLog(){
-  const L=[...state.log].sort((a,b)=>(b.d||"").localeCompare(a.d||""));
+  // Newest completion date first; undated entries remain at the bottom.
+  // Sorting a copy keeps the saved reading-log order unchanged.
+  const L=state.log.map((entry,index)=>({entry,index})).sort((a,b)=>{
+    const ad=/^\d{4}-\d{2}-\d{2}$/.test(a.entry.d||"")?a.entry.d:"";
+    const bd=/^\d{4}-\d{2}-\d{2}$/.test(b.entry.d||"")?b.entry.d:"";
+    if(ad&&bd)return bd.localeCompare(ad)||a.index-b.index;
+    if(ad)return -1;
+    if(bd)return 1;
+    return a.index-b.index;
+  }).map(x=>x.entry);
   $("log-count").textContent=L.length+(L.length===1?" book":" books")+" logged";
   $("log-list").innerHTML=L.map(e=>`<li><div><b>${esc(e.t)}</b>${e.a?`<span class="la">${esc(e.a)}</span>`:""}<span class="ld">${e.d?new Date(e.d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}</span>${e.n?`<p>${esc(e.n)}</p>`:""}</div><button class="lrm" type="button" data-lid="${e.id}">Remove</button></li>`).join("")||'<li class="lempty">Nothing logged yet.</li>';
   $("bk").innerHTML=[...state.phases.flatMap(p=>p.b),...state.shelf].map(b=>`<option value="${esc(b.t)}">`).join("");
@@ -517,6 +563,80 @@ function addLog(){
 }
 $("lg-add").addEventListener("click",addLog);
 ["lg-title","lg-author","lg-note"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")addLog()}));
+
+// Import read books from a JSON array or a Reading Roadmap backup.
+const importFile=$("import-json-file"),importStatus=$("import-json-status");
+$("import-json-btn").addEventListener("click",()=>importFile.click());
+function extractImportedBooks(data){
+  if(Array.isArray(data))return data;
+  if(data&&typeof data.data==="string"){
+    try{return extractImportedBooks(JSON.parse(data.data))}catch(e){}
+  }
+  if(data&&typeof data==="object"){
+    for(const k of ["log","books","readBooks","readingLog","reading_log","completedBooks"]){
+      if(Array.isArray(data[k]))return data[k];
+    }
+    if(data.data&&typeof data.data==="object")return extractImportedBooks(data.data);
+  }
+  return null;
+}
+function importedDate(value){
+  if(value===null||value===undefined||value==="")return "";
+  let d;
+  if(typeof value==="number")d=new Date(value<1e12?value*1000:value);
+  else{
+    const raw=String(value).trim();
+    const exact=raw.match(/^\d{4}-\d{2}-\d{2}$/);
+    if(exact){const test=new Date(raw+"T00:00:00");return !Number.isNaN(test.getTime())&&test.toISOString().slice(0,10)===raw?raw:""}
+    d=new Date(raw);
+  }
+  return d&&!Number.isNaN(d.getTime())?d.toISOString().slice(0,10):"";
+}
+function importBookFields(item){
+  if(typeof item==="string")return{t:item.trim(),a:"",d:"",n:""};
+  if(!item||typeof item!=="object"||Array.isArray(item))return null;
+  const title=item.title??item.t??item.name??item.book??item.bookTitle;
+  if(typeof title!=="string"||!title.trim())return null;
+  const date=item.completionDate??item.completedAt??item.dateFinished??item.finishedAt??item.date_finished??item.completed_on??item.date??item.d;
+  return{t:title.trim(),a:String(item.author??item.a??"").trim(),d:importedDate(date),n:String(item.note??item.notes??item.reflection??item.n??"").trim()};
+}
+importFile.addEventListener("change",async()=>{
+  const file=importFile.files&&importFile.files[0];if(!file)return;
+  importStatus.textContent="";
+  try{
+    if(file.size>5*1024*1024)throw new Error("The JSON file is larger than 5 MB.");
+    const parsed=JSON.parse(await file.text());
+    const rows=extractImportedBooks(parsed);
+    if(!rows)throw new Error("Unsupported JSON format. Use a list of books or a Reading Roadmap backup.");
+    if(rows.length>1000)throw new Error("Please import no more than 1,000 books at once.");
+    const planned=[...state.phases.flatMap(p=>p.b),...state.shelf];
+    // A full exported roadmap backup also contains a `saved` map. Restore those
+    // completion choices when the imported file is a roadmap backup.
+    let restoredChecks=0;
+    const backupSaved=parsed&&typeof parsed==="object"&&parsed.saved&&typeof parsed.saved==="object"?parsed.saved:null;
+    if(backupSaved){
+      for(const book of planned){
+        const savedKey=key(String(book.t||""));
+        if(backupSaved[savedKey]&&!state.saved[savedKey]){state.saved[savedKey]=1;restoredChecks++}
+      }
+    }
+    const seen=new Set(state.log.map(x=>(key(String(x.t||"")).toLowerCase()+"|"+(x.d||""))));
+    let added=0,skipped=0,matched=0;
+    for(const raw of rows){
+      const book=importBookFields(raw);
+      if(!book){skipped++;continue}
+      const identity=key(book.t).toLowerCase()+"|"+book.d;
+      if(seen.has(identity)){skipped++;continue}
+      seen.add(identity);
+      state.log.push({id:"l"+rid(),...book});added++;
+      const match=planned.find(b=>key(String(b.t||"")).trim().toLowerCase()===key(book.t).trim().toLowerCase());
+      if(match&&!state.saved[key(match.t)]){state.saved[key(match.t)]=1;matched++}
+    }
+    if(added||restoredChecks){persist(true);renderAll();importStatus.textContent=`Imported ${added} log entr${added===1?"y":"ies"}${matched?`; marked ${matched} matching planned title${matched===1?"":"s"} complete`:""}${restoredChecks?`; restored ${restoredChecks} completion choice${restoredChecks===1?"":"s"} from backup`:""}${skipped?`; skipped ${skipped} invalid or duplicate entr${skipped===1?"y":"ies"}`:""}.`}
+    else importStatus.textContent=`No new books imported. ${skipped} entr${skipped===1?"y was":"ies were"} skipped as invalid or duplicate.`;
+  }catch(err){console.error("JSON import failed:",err);importStatus.textContent="Import failed: "+(err.message||"Please check the JSON file.")}
+  finally{importFile.value=""}
+});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lrm");if(!b)return;state.log=state.log.filter(x=>x.id!==b.dataset.lid);persist();renderLog()});
 // covers
 function setCover(img,id){img.onload=()=>img.classList.add("ok");img.src="https://covers.openlibrary.org/b/id/"+id+"-M.jpg"}
