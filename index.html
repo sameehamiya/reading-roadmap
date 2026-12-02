@@ -248,7 +248,6 @@ const firebaseConfig = {
   projectId: "reading-roadmap",
   appId: "1:767922696715:web:676959ce8d7d83b8fe8d0e",
 };
-const FB = firebaseConfig;
 const U=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1400&q=85";
 const PH=[
 {t:"Introduction to Philosophy",w:"January – March 2027",s:"Jan–Mar 2027",d:"Begin with the big questions: reality, knowledge, justice, virtue and how philosophical ideas develop.",k:"Philosophical questioning · Justice · Self-discipline",i:"photo-1507842217343-583bb7270b66",b:[
@@ -327,14 +326,57 @@ const days=b=>Math.max(1,Math.ceil((b.pg||0)/state.pace));
 const imgOf=p=>/^https?:/.test(p.i)?p.i:U(p.i);
 const find=id=>{for(const p of state.phases){const i=p.b.findIndex(b=>b.id===id);if(i>-1)return{list:p.b,i}}const i=state.shelf.findIndex(b=>b.id===id);return i>-1?{list:state.shelf,i}:null};
 const isDone=b=>!!state.saved[key(b.t)];
-let ref=null,F=null,Au=null,auth=null,db=null,pt=null,so=null;
 const nowT=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 const note=t=>document.querySelectorAll(".save-note").forEach(n=>{n.textContent=t});
-const saveLocal=()=>{try{localStorage.setItem(SK,JSON.stringify(state));return true}catch(e){return false}};
-async function push(){try{await F.setDoc(ref,{data:JSON.stringify(state),updated:state.u});note("Synced at "+nowT())}catch(e){note("Saved on this device. Sync failed ("+(e.code||"error")+").")}}
-function persist(manual){
-  state.u=Date.now();const ok=saveLocal();
-  if(ref){note("Syncing…");clearTimeout(pt);pt=setTimeout(push,manual?0:600)}else note(ok?"Saved on this device at "+nowT():"Couldn’t save in this browser.");
+const cloneState=s=>JSON.parse(JSON.stringify(s));
+const validState=s=>s&&Array.isArray(s.phases)&&Array.isArray(s.shelf);
+const accountStorageKey=uid=>SK+"::"+uid;
+const readStoredState=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return validState(v)?v:null}catch(e){return null}};
+let activeUid=null,guestState=cloneState(state),authResolved=false,cloudReady=false,authRun=0;
+let ref=null,F=null,Au=null,auth=null,db=null,pt=null,so=null,unsubscribeCloud=null,pushing=false,pushAgain=false;
+const saveLocal=()=>{
+  try{localStorage.setItem(activeUid?accountStorageKey(activeUid):SK,JSON.stringify(state));if(!activeUid)guestState=cloneState(state);return true}
+  catch(e){note("Browser storage is full or unavailable. Export a backup.");return false}
+};
+async function push(){
+  if(!ref||!cloudReady||!activeUid||!F)return;
+  if(pushing){pushAgain=true;return}
+  pushing=true;
+  try{
+    const uid=activeUid,version=Number(state.u)||Date.now(),payload=JSON.stringify(state),email=auth?.currentUser?.email||null;
+    await F.setDoc(ref,{ownerUid:uid,ownerEmail:email,schemaVersion:2,data:payload,updated:version,updatedAt:F.serverTimestamp()});
+    note("Synced to "+(email||"your Google account")+" at "+nowT());
+    if(state.u!==version)pushAgain=true;
+  }catch(e){
+    console.error("Firestore save failed:",e);
+    note("Cloud save failed ("+(e.code||e.message||"unknown error")+"). Your changes remain on this device.");
+  }finally{
+    pushing=false;
+    if(pushAgain){pushAgain=false;queuePush(0)}
+  }
+}
+function queuePush(delay=650){
+  clearTimeout(pt);
+  if(!ref||!cloudReady)return;
+  pt=setTimeout(()=>push(),delay);
+}
+function persist(manual=false){
+  state.u=Date.now();
+  const ok=saveLocal();
+  if(ref&&cloudReady){note("Saving to your Google account…");queuePush(manual?0:650)}
+  else if(activeUid){note(ok?"Saved on this device. Waiting for cloud connection…":"Couldn’t save in this browser.")}
+  else note(ok?"Saved on this device. Sign in to sync across devices.":"Couldn’t save in this browser.");
+}
+function applyCloudState(raw){
+  try{
+    const incoming=JSON.parse(raw.data);
+    if(!validState(incoming))throw new Error("Cloud document has an invalid roadmap structure.");
+    incoming.saved=incoming.saved||{};incoming.log=Array.isArray(incoming.log)?incoming.log:[];
+    incoming.pace=Math.max(1,Number(incoming.pace)||20);incoming.u=Number(raw.updated)||incoming.u||0;
+    state=incoming;saveLocal();renderAll();
+    note("Loaded your saved roadmap from the cloud.");
+    return true;
+  }catch(e){console.error("Could not read cloud roadmap:",e);note("Cloud data could not be read. Local data has been kept.");return false}
 }
 function renderAll(){
   let n=0;
@@ -431,7 +473,8 @@ const msg=t=>{$("add-msg").textContent=t};
 async function lookup(title,author){
   try{
     const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch("https://openlibrary.org/search.json?limit=5&fields=number_of_pages_median&title="+encodeURIComponent(title)+(author?"&author="+encodeURIComponent(author):""),{signal:ctl.signal});
+    const query="https://openlibrary.org/search.json?limit=5&fields=number_of_pages_median&title="+encodeURIComponent(title)+(author?"&author="+encodeURIComponent(author):"");
+    const r=await fetch(query,{signal:ctl.signal});
     clearTimeout(to);const d=((await r.json()).docs||[]).find(x=>x.number_of_pages_median);return d?d.number_of_pages_median:0;
   }catch(e){return 0}
 }
@@ -481,38 +524,111 @@ const co=new IntersectionObserver(es=>es.forEach(async e=>{
   if(!e.isIntersecting)return;const img=e.target;co.unobserve(img);const t=img.dataset.t;
   if(covers[t])return setCover(img,covers[t]);
   try{
-    const r=await fetch("https://openlibrary.org/search.json?limit=6&fields=cover_i&title="+encodeURIComponent(t)+"&author="+encodeURIComponent(img.dataset.a.split(" and ")[0]));
+    const author=img.dataset.a.split(" and ")[0];
+    const query="https://openlibrary.org/search.json?limit=6&fields=cover_i&title="+encodeURIComponent(t)+(author?"&author="+encodeURIComponent(author):"");
+    const r=await fetch(query);
     const d=((await r.json()).docs||[]).find(x=>x.cover_i);
     if(d){covers[t]=d.cover_i;try{localStorage.setItem(CK,JSON.stringify(covers))}catch(e){}setCover(img,d.cover_i)}
   }catch(e){}
 }),{rootMargin:"200px"});
-// cloud sync (Firebase)
+// Cloud sync: each Google account has its own Firestore document and local cache.
 const authBtn=$("auth-btn");
 async function initCloud(){
-  if(!FB.projectId)return note("Saving on this device. Cloud sync isn’t set up yet.");
+  if(!firebaseConfig||!firebaseConfig.apiKey||!firebaseConfig.projectId||!firebaseConfig.appId){
+    authBtn.disabled=true;note("Cloud sync is not configured. Add your Firebase web app settings.");return;
+  }
   try{
     const base="https://www.gstatic.com/firebasejs/10.12.2/";
-    const m=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
-    Au=m[1];F=m[2];auth=Au.getAuth(m[0].initializeApp(FB));db=F.getFirestore(auth.app);
-    let unsub=null;
-    Au.onAuthStateChanged(auth,u=>{
-      authBtn.textContent=u?"Sign out":"Sign in to sync";
-      unsub&&unsub();unsub=null;ref=null;
-      if(!u)return note("Saving on this device. Sign in to sync across devices.");
-      note("Connecting…");ref=F.doc(db,"roadmap",u.uid);
-      unsub=F.onSnapshot(ref,snap=>{
-        if(snap.metadata.hasPendingWrites)return;
-        const r=snap.exists()?snap.data():null;
-        if(r&&r.updated>state.u){try{state=JSON.parse(r.data);state.log=state.log||[]}catch(e){return}saveLocal();renderAll();note("Synced at "+nowT())}
-        else if(!r||state.u>r.updated)push();
-        else note("Synced at "+nowT());
-      },e=>note("Sync error ("+(e.code||"unknown")+")."));
+    const [App,Auth,Store]=await Promise.all([
+      import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")
+    ]);
+    Au=Auth;F=Store;
+    const app=App.getApps().length?App.getApp():App.initializeApp(firebaseConfig);
+    auth=Au.getAuth(app);db=F.getFirestore(app);
+    Au.onAuthStateChanged(auth,async user=>{
+      const run=++authRun;
+      clearTimeout(pt);cloudReady=false;ref=null;
+      if(unsubscribeCloud){unsubscribeCloud();unsubscribeCloud=null}
+      activeUid=user?.uid||null;
+      authBtn.textContent=user?"Sign out ("+(user.displayName||user.email||"Google")+")":"Sign in to sync";
+      if(!user){
+        state=cloneState(guestState||DEF());
+        renderAll();
+        note("Signed out. Showing this browser’s local roadmap.");
+        authResolved=true;return;
+      }
+      const cached=readStoredState(accountStorageKey(user.uid));
+      if(cached)state=cached;
+      else if(!authResolved)state=cloneState(guestState||state||DEF());
+      else state=DEF();
+      saveLocal();renderAll();
+      ref=F.doc(db,"roadmap",user.uid);
+      note("Checking cloud data for "+(user.email||"your Google account")+"…");
+      try{
+        const snap=await F.getDocFromServer(ref);
+        if(run!==authRun)return;
+        if(snap.exists()){
+          const remote=snap.data();
+          if(Number(remote.updated||0)>Number(state.u||0))applyCloudState(remote);
+          else if(Number(state.u||0)>Number(remote.updated||0)){
+            cloudReady=true;await push();
+          }else note("Connected to "+(user.email||"your Google account")+". Data is up to date.");
+        }else{
+          cloudReady=true;await push();
+        }
+        if(run!==authRun)return;
+        cloudReady=true;
+        unsubscribeCloud=F.onSnapshot(ref,{includeMetadataChanges:true},snapshot=>{
+          if(run!==authRun||snapshot.metadata.hasPendingWrites)return;
+          if(!snapshot.exists()){
+            if(cloudReady)queuePush(0);
+            return;
+          }
+          const remote=snapshot.data(),remoteVersion=Number(remote.updated)||0,localVersion=Number(state.u)||0;
+          if(remoteVersion>localVersion)applyCloudState(remote);
+          else if(localVersion>remoteVersion)queuePush(0);
+        },error=>{
+          console.error("Firestore listener error:",error);
+          note("Cloud connection error ("+(error.code||"unknown")+"). Local changes are retained.");
+        });
+      }catch(e){
+        if(run!==authRun)return;
+        console.error("Firestore initial sync failed:",e);
+        cloudReady=false;
+        note("Signed in as "+(user.email||"Google user")+", but Firestore is unavailable ("+(e.code||"unknown")+"). Check database setup and rules.");
+        // Keep the listener active so a restored connection can synchronize later.
+        unsubscribeCloud=F.onSnapshot(ref,{includeMetadataChanges:true},snapshot=>{
+          if(run!==authRun||snapshot.metadata.hasPendingWrites||snapshot.metadata.fromCache)return;
+          if(snapshot.exists()){
+            const remote=snapshot.data();
+            if((Number(remote.updated)||0)>(Number(state.u)||0))applyCloudState(remote);
+            cloudReady=true;
+            if((Number(state.u)||0)>(Number(remote.updated)||0))queuePush(0);
+          }else{cloudReady=true;queuePush(0)}
+        },err=>{console.error(err);note("Firestore error ("+(err.code||"unknown")+"). Local changes are retained.")});
+      }
+      authResolved=true;
     });
-  }catch(e){note("Cloud sync unavailable. Saving on this device.")}
+  }catch(e){
+    console.error("Firebase initialization failed:",e);
+    authBtn.disabled=true;
+    note("Firebase could not initialize ("+(e.code||e.message||"unknown error")+"). Check your Firebase configuration.");
+  }
 }
 authBtn.addEventListener("click",async()=>{
-  if(!auth)return alert("Cloud sync isn’t set up yet. Paste your Firebase settings at the top of the script.");
-  try{auth.currentUser?await Au.signOut(auth):await Au.signInWithPopup(auth,new Au.GoogleAuthProvider())}catch(e){note("Sign-in failed ("+(e.code||"error")+").")}
+  if(!auth){note("Firebase is still initializing or is not configured.");return}
+  authBtn.disabled=true;
+  try{
+    if(auth.currentUser)await Au.signOut(auth);
+    else{
+      const provider=new Au.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      await Au.signInWithPopup(auth,provider);
+    }
+  }catch(e){
+    console.error("Google sign-in error:",e);
+    note("Google sign-in failed ("+(e.code||e.message||"unknown error")+"). Check authorized domains and popup settings.");
+  }finally{authBtn.disabled=false}
 });
 {const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("lg-date").value=d.toISOString().slice(0,10)}
 renderAll();initCloud();
