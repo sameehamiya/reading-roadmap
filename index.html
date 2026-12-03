@@ -125,14 +125,6 @@ main{min-width:0}
 .np{border:1px dashed var(--green2);background:none;color:var(--green);border-radius:14px;padding:14px 26px;font:500 14px var(--sans);cursor:pointer}
 .footer-tools{margin-top:12px;display:flex;gap:20px;justify-content:center}
 .footer-tools button{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.footer-tools #reset{color:#9a5146;font-weight:600}
-.confirm-dialog{width:min(440px,calc(100vw - 32px));padding:30px;border:1px solid rgba(20,37,31,.08);border-radius:18px}
-.confirm-dialog h3{font:500 25px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
-.confirm-dialog p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
-.confirm-dialog .confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
-.confirm-dialog .confirm-actions button{border:1px solid var(--line);border-radius:10px;padding:10px 17px;background:var(--paper);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
-.confirm-dialog .confirm-actions .confirm-reset{background:#a94f43;border-color:#a94f43;color:#fff}
-.confirm-dialog .confirm-actions button:focus-visible{outline:3px solid rgba(58,107,85,.28);outline-offset:2px}
 dialog{border:0;border-radius:20px;padding:26px;width:min(520px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.25);background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(20,37,31,.45)}
 dialog h3{font:400 24px var(--serif);margin:0}
@@ -146,11 +138,6 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 .log-grid input,.log-grid2 input{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;outline:none;min-width:0;width:100%}
 .log-grid input:focus,.log-grid2 input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(58,107,85,.1)}
 .log-list{list-style:none;margin:16px 0 0;padding:0}
-.log-import{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.log-import button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:9px 15px;font:500 12.5px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
-.log-import button:hover{border-color:var(--green2);background:#f2f6f1}
-.log-import small{font-size:12px;color:var(--muted)}
-.log-import-status{font-size:12px;color:var(--green2);width:100%;min-height:1em}
 .log-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .log-list b{font:500 18px var(--serif)}
 .la{margin-left:10px;color:var(--green2);font-size:13px}
@@ -159,6 +146,27 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 .lrm{background:none;border:0;padding:0;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
 .lempty{color:var(--muted);font-size:14px}
 @media(max-width:700px){.log-grid{grid-template-columns:1fr}}
+.footer-tools #reset{color:#9a5146;font-weight:600}
+.confirm-dialog{width:min(440px,calc(100vw - 32px));padding:30px;border:1px solid rgba(20,37,31,.08);border-radius:18px}
+.confirm-dialog h3{font:500 25px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 10px}
+.confirm-dialog p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.confirm-dialog .confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.confirm-dialog .confirm-actions button{border:1px solid var(--line);border-radius:10px;padding:10px 17px;background:var(--paper);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.confirm-dialog .confirm-actions .confirm-reset{background:#a94f43;border-color:#a94f43;color:#fff}
+.confirm-dialog .confirm-actions button:focus-visible{outline:3px solid rgba(58,107,85,.28);outline-offset:2px}
+.log-import{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.log-import button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:9px 15px;font:500 12.5px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.log-import button:hover{border-color:var(--green2);background:#f2f6f1}
+.log-import small{font-size:12px;color:var(--muted)}
+.log-import-status{font-size:12px;color:var(--green2);width:100%;min-height:1em}
+.search-wrap select{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px}
+.shift{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 2px 0;font-size:13px;color:var(--muted)}
+.shift button{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:7px 14px;font:500 12.5px var(--sans);cursor:pointer}
+.shift button:hover{border-color:var(--green2)}
+.lens{margin-top:10px;width:100%}
+.lens summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--green2)}
+.lens label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.lens textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);background:var(--bg);resize:vertical}
 .note-panel{background:var(--sage);border-radius:22px;padding:28px 30px;margin:32px 0}
 .note-panel h3{font:400 26px var(--serif);margin:0 0 8px}
 .note-panel p{font-size:14px;color:#52625a;margin:0}
@@ -209,11 +217,11 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       <div class="intro-bar"><div class="track"><i id="intro-fill"></i></div><p id="intro-caption"></p></div>
       <div class="intro-actions"><a class="primary-link" id="begin" href="#phase-1">Begin with Phase 1</a><a class="secondary-link" href="#method">How to read this plan</a></div>
     </section>
-    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below.</p></div>
-    <div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><span class="search-count" id="search-count">Showing 41 books</span></div>
+    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below.</p><div class="shift"><span>Running behind?</span><button id="sh-fwd" type="button">Push unread books back 1 month</button><button id="sh-back" type="button">Pull forward 1 month</button></div></div>
+    <div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><select id="flt" aria-label="Filter books"><option value="">All books</option><option value="u">Unread</option><option value="c">Completed</option><option value="m">Added by me</option></select><span class="search-count" id="search-count">Showing 41 books</span></div>
     <section class="add-panel" id="add">
       <h3>Add your own book</h3>
-      <p>Pick a phase and it is added as optional, so the 33-book count stays the same. Reading time is worked out from the page count and your pace.</p>
+      <p>Choose the Optional shelf to keep a book outside your total, or pick a phase to count it toward your progress. Reading time is worked out from the page count and your pace.</p>
       <div class="add-grid">
         <input id="ab-title" placeholder="Book title" aria-label="Book title" autocomplete="off">
         <input id="ab-author" placeholder="Author (optional)" aria-label="Author" autocomplete="off">
@@ -275,7 +283,7 @@ const firebaseConfig = {
   projectId: "reading-roadmap",
   appId: "1:767922696715:web:676959ce8d7d83b8fe8d0e",
 };
-const U=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1400&q=85";
+const U=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=900&q=65";
 const PH=[
 {t:"Introduction to Philosophy",w:"January – March 2027",s:"Jan–Mar 2027",d:"Begin with the big questions: reality, knowledge, justice, virtue and how philosophical ideas develop.",k:"Philosophical questioning · Justice · Self-discipline",i:"photo-1507842217343-583bb7270b66",b:[
 ["Sophie’s World","Jostein Gaarder","Jan 2027","Your opening book. A guided journey through the history of philosophy."],
@@ -411,7 +419,7 @@ function renderAll(){
   const card=(b,w,num)=>{
     const sh=w==="shelf",k=key(b.t),when=b.w&&b.w!=="Anytime"?b.w:(b.pg?(sh?"Optional · ":"")+fmt(days(b)):"Anytime");
     const nt=b.c?`Added by you. ${b.est?"Estimated at "+b.pg:b.pg} pages at ${state.pace} pages a day.`:(b.n||"");
-    return `<article class="book" draggable="true" data-id="${b.id}" data-title="${esc(b.t.toLowerCase())}" data-author="${esc((b.a||"").toLowerCase())}"><div class="cover"><div class="fb"><span>${esc(b.t)}</span></div><img class="cimg" alt="Cover of ${esc(b.t)}" data-t="${esc(k)}" data-a="${esc(b.a||"")}"><span class="num">${num}</span><span class="badge">Read</span></div><div class="info"><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p><p class="when">${esc(when)}</p><p class="note">${esc(nt)}</p><label class="check"><input type="checkbox" data-book="${esc(k)}"${state.saved[k]?" checked":""}><span>Mark as completed</span></label><div class="acts"><select class="mv" aria-label="Move ${esc(b.t)}"><option value="">Move to…</option>${opts(w)}</select>${b.c?`<button class="rm" type="button" data-id="${b.id}">Remove</button>`:""}</div></div></article>`;
+    return `<article class="book" draggable="true" data-id="${b.id}" data-title="${esc(b.t.toLowerCase())}" data-author="${esc((b.a||"").toLowerCase())}"><div class="cover"><div class="fb"><span>${esc(b.t)}</span></div><img class="cimg" alt="Cover of ${esc(b.t)}" data-t="${esc(k)}" data-a="${esc(b.a||"")}"><span class="num">${num}</span><span class="badge">Read</span></div><div class="info"><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p><p class="when">${esc(when)}</p><p class="note">${esc(nt)}</p><label class="check"><input type="checkbox" data-book="${esc(k)}"${state.saved[k]?" checked":""}><span>Mark as completed</span></label><div class="acts"><select class="mv" aria-label="Move ${esc(b.t)}"><option value="">Move to…</option>${opts(w)}</select><button class="rm" type="button" data-id="${b.id}">Remove</button></div></div></article>`;
   };
   const sec=(p,i)=>`<section class="phase-section" id="ph-${p.id}"><div class="phase-hero" style="--img:url('${esc(imgOf(p).replace(/'/g,"%27"))}')"><div class="pctl"><button type="button" data-act="up" data-id="${p.id}" aria-label="Move phase up">↑</button><button type="button" data-act="down" data-id="${p.id}" aria-label="Move phase down">↓</button><button type="button" data-act="edit" data-id="${p.id}">Edit</button></div><div class="phase-hero-content"><span class="phase-kicker">Phase ${pad(i+1)}${p.w?" · "+esc(p.w):""}</span><h2>${esc(p.t)}</h2><p>${esc(p.d||"")}</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>${esc(p.k||"")}</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="${p.id}">${p.b.map(b=>card(b,p.id,pad(++n))).join("")||'<p class="empty">Drag a book here, or use “Move to…” on any book.</p>'}</div></section>`;
   const shelf=`<section class="phase-section" id="shelf"><div class="phase-hero" style="--img:url('${U(DEFIMG)}')"><div class="phase-hero-content"><span class="phase-kicker">Optional · Anytime</span><h2>Optional shelf</h2><p>Extra reading for a month that goes well. These don’t count toward your total until you move them into a phase.</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>South Asian voices · Existentialism · Political thought · Thinking · Craft</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="shelf">${state.shelf.map(b=>card(b,"shelf","+")).join("")||'<p class="empty">Nothing here yet. Add a book above.</p>'}</div></section>`;
@@ -437,9 +445,13 @@ function update(){
   $("progress-caption").textContent=cap;$("intro-caption").textContent=pct+" complete. "+cap;
 }
 function applySearch(){
-  const q=$("book-search").value.trim().toLowerCase();let v=0;
-  document.querySelectorAll(".book").forEach(c=>{const show=!q||c.textContent.toLowerCase().includes(q);c.classList.toggle("hidden",!show);if(show)v++});
-  document.querySelectorAll(".phase-section").forEach(s=>s.classList.toggle("hidden",!!q&&!s.querySelector(".book:not(.hidden)")));
+  const q=$("book-search").value.trim().toLowerCase(),f=$("flt").value;let v=0;
+  document.querySelectorAll(".book").forEach(c=>{
+    let ok=!q||c.textContent.toLowerCase().includes(q);
+    if(ok&&f){const r=find(c.dataset.id),b=r&&r.list[r.i],on=c.querySelector(".check input").checked;ok=f==="c"?on:f==="u"?!on:!!(b&&b.c)}
+    c.classList.toggle("hidden",!ok);if(ok)v++;
+  });
+  document.querySelectorAll(".phase-section").forEach(s=>s.classList.toggle("hidden",!!(q||f)&&!s.querySelector(".book:not(.hidden)")));
   $("search-count").textContent="Showing "+v+" books";
 }
 function move(id,to,before){
@@ -458,10 +470,39 @@ document.addEventListener("dragover",e=>{const z=zoneOf(e);if(!z||!drag)return;e
 document.addEventListener("drop",e=>{const z=zoneOf(e);if(!z||!drag)return;e.preventDefault();const t=e.target.closest(".book");move(drag,z.dataset.zone,t?t.dataset.id:null)});
 document.addEventListener("change",e=>{
   const t=e.target;
-  if(t.matches(".check input")){const k=t.dataset.book;t.checked?state.saved[k]=1:delete state.saved[k];persist();update()}
+  if(t.matches(".check input")){const k=t.dataset.book;t.checked?state.saved[k]=1:delete state.saved[k];persist();update();applySearch()}
   else if(t.matches(".mv")){if(t.value)move(t.closest(".book").dataset.id,t.value,null)}
   else if(t.id==="pace"){state.pace=Math.max(1,parseInt(t.value,10)||20);persist();renderAll()}
+  else if(t.id==="flt")applySearch();
+  else if(t.matches(".lens textarea")){
+    const en=state.log.find(x=>x.id===t.closest(".lens").dataset.lid);
+    if(en){en.l=en.l||{};en.l[t.dataset.k]=t.value.trim();persist()}
+  }
 });
+// schedule shift
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const RX=/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b(?:\s+(\d{4}))?/g;
+function shiftLabel(s,k){
+  const m=s?[...s.matchAll(RX)]:[];if(!m.length)return s;
+  const T=[],L=m.some(x=>x[1].length>4||/^(June|July)$/.test(x[1]));let y=null;
+  for(let i=m.length-1;i>=0;i--){
+    if(m[i][2])y=+m[i][2];if(y===null)return s;
+    const n=y*12+MN.findIndex(x=>x.slice(0,3)===m[i][1].slice(0,3))+k;
+    T[i]={m:n%12,y:Math.floor(n/12),long:m[i][1].length>4||/^(June|July)$/.test(m[i][1])||(m[i][1]==="May"&&L)};
+  }
+  let c=0;
+  return s.replace(RX,()=>{const t=T[c],nx=T[c+1];c++;return(t.long?MN[t.m]:MN[t.m].slice(0,3))+(!nx||nx.y!==t.y?" "+t.y:"")});
+}
+function shift(k){
+  state.phases.forEach(p=>{
+    let any=false;
+    p.b.forEach(b=>{if(!isDone(b)){b.w=shiftLabel(b.w,k);any=true}});
+    if(any){p.w=shiftLabel(p.w,k);p.s=shiftLabel(p.s,k)}
+  });
+  persist();renderAll();
+}
+$("sh-fwd").onclick=()=>shift(1);
+$("sh-back").onclick=()=>shift(-1);
 // phases
 let editing=null;
 function openPhase(id){
@@ -487,7 +528,8 @@ document.addEventListener("click",e=>{
   const el=e.target.closest&&e.target.closest("[data-act],#np,.rm");if(!el)return;
   if(el.id==="np")return openPhase(null);
   if(el.classList.contains("rm")){
-    const f=find(el.dataset.id);if(f){delete state.saved[key(f.list[f.i].t)];f.list.splice(f.i,1)}
+    const f=find(el.dataset.id);if(!f||!confirm("Remove “"+f.list[f.i].t+"” from your plan?"))return;
+    delete state.saved[key(f.list[f.i].t)];f.list.splice(f.i,1);
     persist();return renderAll();
   }
   const i=state.phases.findIndex(p=>p.id===el.dataset.id),act=el.dataset.act;
@@ -500,8 +542,7 @@ const msg=t=>{$("add-msg").textContent=t};
 async function lookup(title,author){
   try{
     const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),6000);
-    const query="https://openlibrary.org/search.json?limit=5&fields=number_of_pages_median&title="+encodeURIComponent(title)+(author?"&author="+encodeURIComponent(author):"");
-    const r=await fetch(query,{signal:ctl.signal});
+    const r=await fetch("https://openlibrary.org/search.json?limit=5&fields=number_of_pages_median&title="+encodeURIComponent(title)+(author?"&author="+encodeURIComponent(author):""),{signal:ctl.signal});
     clearTimeout(to);const d=((await r.json()).docs||[]).find(x=>x.number_of_pages_median);return d?d.number_of_pages_median:0;
   }catch(e){return 0}
 }
@@ -525,7 +566,7 @@ document.querySelectorAll(".save-btn").forEach(b=>b.addEventListener("click",()=
   persist(true);
   document.querySelectorAll(".save-btn").forEach(x=>{x.textContent="Saved ✓";x.classList.add("saved");clearTimeout(x._t);x._t=setTimeout(()=>{x.textContent="Save progress";x.classList.remove("saved")},1800)});
 }));
-$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,1)],{type:"application/json"}));a.download="reading-roadmap-backup.json";a.click()};
+$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,...state},null,1)],{type:"application/json"}));a.download="reading-roadmap-backup.json";a.click()};
 const resetDialog=$("reset-dialog");
 $("reset").addEventListener("click",()=>resetDialog.showModal());
 $("reset-cancel").addEventListener("click",()=>resetDialog.close());
@@ -537,9 +578,9 @@ $("reset-confirm").addEventListener("click",()=>{
   note(activeUid?"Original roadmap restored. Saving reset to your Google account…":"Original roadmap restored on this device.");
 });
 resetDialog.addEventListener("click",e=>{if(e.target===resetDialog)resetDialog.close()});
+const LENS=[["u","Understand","Central argument and key ideas"],["e","Examine","Assumptions, evidence, context"],["c","Challenge","Weak points and alternatives"],["r","Reflect","What you agree or disagree with, and why"]];
+const lens=e=>{const l=e.l||{};return `<details class="lens" data-lid="${e.id}"${l.u||l.e||l.c||l.r?" open":""}><summary>Four lenses</summary>${LENS.map(x=>`<label>${x[1]}<textarea rows="2" data-k="${x[0]}" placeholder="${x[2]}">${esc(l[x[0]]||"")}</textarea></label>`).join("")}</details>`};
 function renderLog(){
-  // Newest completion date first; undated entries remain at the bottom.
-  // Sorting a copy keeps the saved reading-log order unchanged.
   const L=state.log.map((entry,index)=>({entry,index})).sort((a,b)=>{
     const ad=/^\d{4}-\d{2}-\d{2}$/.test(a.entry.d||"")?a.entry.d:"";
     const bd=/^\d{4}-\d{2}-\d{2}$/.test(b.entry.d||"")?b.entry.d:"";
@@ -549,7 +590,7 @@ function renderLog(){
     return a.index-b.index;
   }).map(x=>x.entry);
   $("log-count").textContent=L.length+(L.length===1?" book":" books")+" logged";
-  $("log-list").innerHTML=L.map(e=>`<li><div><b>${esc(e.t)}</b>${e.a?`<span class="la">${esc(e.a)}</span>`:""}<span class="ld">${e.d?new Date(e.d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}</span>${e.n?`<p>${esc(e.n)}</p>`:""}</div><button class="lrm" type="button" data-lid="${e.id}">Remove</button></li>`).join("")||'<li class="lempty">Nothing logged yet.</li>';
+  $("log-list").innerHTML=L.map(e=>`<li><div><b>${esc(e.t)}</b>${e.a?`<span class="la">${esc(e.a)}</span>`:""}<span class="ld">${e.d?new Date(e.d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}</span>${e.n?`<p>${esc(e.n)}</p>`:""}${lens(e)}</div><button class="lrm" type="button" data-lid="${e.id}">Remove</button></li>`).join("")||'<li class="lempty">Nothing logged yet.</li>';
   $("bk").innerHTML=[...state.phases.flatMap(p=>p.b),...state.shelf].map(b=>`<option value="${esc(b.t)}">`).join("");
 }
 function addLog(){
@@ -563,7 +604,6 @@ function addLog(){
 }
 $("lg-add").addEventListener("click",addLog);
 ["lg-title","lg-author","lg-note"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")addLog()}));
-
 // Import read books from a JSON array or a Reading Roadmap backup.
 const importFile=$("import-json-file"),importStatus=$("import-json-status");
 $("import-json-btn").addEventListener("click",()=>importFile.click());
@@ -610,8 +650,6 @@ importFile.addEventListener("change",async()=>{
     if(!rows)throw new Error("Unsupported JSON format. Use a list of books or a Reading Roadmap backup.");
     if(rows.length>1000)throw new Error("Please import no more than 1,000 books at once.");
     const planned=[...state.phases.flatMap(p=>p.b),...state.shelf];
-    // A full exported roadmap backup also contains a `saved` map. Restore those
-    // completion choices when the imported file is a roadmap backup.
     let restoredChecks=0;
     const backupSaved=parsed&&typeof parsed==="object"&&parsed.saved&&typeof parsed.saved==="object"?parsed.saved:null;
     if(backupSaved){
@@ -645,8 +683,7 @@ const co=new IntersectionObserver(es=>es.forEach(async e=>{
   if(covers[t])return setCover(img,covers[t]);
   try{
     const author=img.dataset.a.split(" and ")[0];
-    const query="https://openlibrary.org/search.json?limit=6&fields=cover_i&title="+encodeURIComponent(t)+(author?"&author="+encodeURIComponent(author):"");
-    const r=await fetch(query);
+    const r=await fetch("https://openlibrary.org/search.json?limit=6&fields=cover_i&title="+encodeURIComponent(t)+(author?"&author="+encodeURIComponent(author):""));
     const d=((await r.json()).docs||[]).find(x=>x.cover_i);
     if(d){covers[t]=d.cover_i;try{localStorage.setItem(CK,JSON.stringify(covers))}catch(e){}setCover(img,d.cover_i)}
   }catch(e){}
@@ -716,7 +753,6 @@ async function initCloud(){
         console.error("Firestore initial sync failed:",e);
         cloudReady=false;
         note("Signed in as "+(user.email||"Google user")+", but Firestore is unavailable ("+(e.code||"unknown")+"). Check database setup and rules.");
-        // Keep the listener active so a restored connection can synchronize later.
         unsubscribeCloud=F.onSnapshot(ref,{includeMetadataChanges:true},snapshot=>{
           if(run!==authRun||snapshot.metadata.hasPendingWrites||snapshot.metadata.fromCache)return;
           if(snapshot.exists()){
