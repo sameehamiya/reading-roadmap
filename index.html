@@ -81,6 +81,9 @@ main{min-width:0}
 .fb{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;background:linear-gradient(160deg,#2a5a47,#14251f);color:#efe3c8;font:400 14px/1.2 var(--serif)}
 .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,filter .3s}
 .cimg.ok{opacity:1}
+.read-total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:16px 0 0;padding:16px 20px;background:var(--sage);border-radius:14px}
+.read-total strong{font:400 40px/1 var(--serif);color:var(--green)}
+.read-total span{font-size:13px;color:#52625a}
 .num{position:absolute;top:7px;left:7px;background:rgba(20,37,31,.8);color:#fff;border-radius:6px;padding:2px 6px;font-size:10.5px;font-weight:600}
 .badge{position:absolute;bottom:7px;left:7px;right:7px;background:var(--green);color:#fff;border-radius:6px;padding:3px;text-align:center;font-size:10.5px;font-weight:600;display:none}
 .book.done .badge{display:block}
@@ -238,6 +241,7 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       <div class="log-grid"><input id="lg-title" list="bk" placeholder="Book title" aria-label="Book title" autocomplete="off"><input id="lg-author" placeholder="Author (optional)" aria-label="Author" autocomplete="off"><input id="lg-date" type="date" aria-label="Date finished"></div>
       <div class="log-grid2"><input id="lg-note" placeholder="One line on what you took from it (optional)" aria-label="Note" autocomplete="off"><button class="add-btn" id="lg-add" type="button">Add to log</button></div>
       <datalist id="bk"></datalist>
+      <div class="read-total"><strong id="read-total">0</strong><span id="read-total-note">books read in total</span></div>
       <div class="pace-row"><span id="log-count"></span><span id="lg-msg" role="status"></span></div>
       <div class="log-import">
         <button type="button" id="import-json-btn">Upload books from JSON</button>
@@ -442,7 +446,12 @@ function update(){
   const pct=(tot?Math.round(done/tot*100):0)+"%",cap=!tot?"Add a book to a phase to begin.":done===tot?"Roadmap complete. Excellent work.":(tot-done)+" to go. Up next: "+next.t;
   $("progress-number").textContent=done+"/"+tot;$("read-stat").textContent=done;$("tot-stat").textContent=tot;
   $("progress-fill").style.width=$("top-fill").style.width=$("intro-fill").style.width=pct;
-  $("progress-caption").textContent=cap;$("intro-caption").textContent=pct+" complete. "+cap;
+   $("progress-caption").textContent=cap;$("intro-caption").textContent=pct+" complete. "+cap;
+  const savedKeys=Object.keys(state.saved).map(k=>k.toLowerCase());
+  const all=new Set([...state.log.map(e=>key(String(e.t||"")).toLowerCase()),...savedKeys]);
+  const outside=all.size-savedKeys.length;
+  $("read-total").textContent=all.size;
+  $("read-total-note").textContent=(all.size===1?"book":"books")+" read in total"+(all.size?" · "+savedKeys.length+" from your plan, "+outside+" logged outside it":"");
 }
 function applySearch(){
   const q=$("book-search").value.trim().toLowerCase(),f=$("flt").value;let v=0;
