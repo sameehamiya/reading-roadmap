@@ -220,7 +220,7 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       <div class="intro-bar"><div class="track"><i id="intro-fill"></i></div><p id="intro-caption"></p></div>
       <div class="intro-actions"><a class="primary-link" id="begin" href="#phase-1">Begin with Phase 1</a><a class="secondary-link" href="#method">How to read this plan</a></div>
     </section>
-    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below.</p><div class="shift"><span>Running behind?</span><button id="sh-fwd" type="button">Push unread books back 1 month</button><button id="sh-back" type="button">Pull forward 1 month</button></div></div>
+    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below. Months update automatically when you drag and drop books.</p><div class="shift"><span>Running behind?</span><button id="sh-fwd" type="button">Push plan back 1 month</button><button id="sh-back" type="button">Pull plan forward 1 month</button></div></div>
     <div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><select id="flt" aria-label="Filter books"><option value="">All books</option><option value="u">Unread</option><option value="c">Completed</option><option value="m">Added by me</option></select><span class="search-count" id="search-count">Showing 41 books</span></div>
     <section class="add-panel" id="add">
       <h3>Add your own book</h3>
@@ -418,6 +418,7 @@ function applyCloudState(raw){
   }catch(e){console.error("Could not read cloud roadmap:",e);note("Cloud data could not be read. Local data has been kept.");return false}
 }
 function renderAll(){
+  reschedule();
   let n=0;
   const opts=cur=>state.phases.map((p,i)=>`<option value="${p.id}"${cur===p.id?" disabled":""}>Phase ${i+1}: ${esc(p.t)}</option>`).join("")+`<option value="shelf"${cur==="shelf"?" disabled":""}>Optional shelf</option>`;
   const card=(b,w,num)=>{
@@ -488,26 +489,37 @@ document.addEventListener("change",e=>{
     if(en){en.l=en.l||{};en.l[t.dataset.k]=t.value.trim();persist()}
   }
 });
-// schedule shift
+// schedule: months are calculated from each book's position
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const RX=/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b(?:\s+(\d{4}))?/g;
-function shiftLabel(s,k){
-  const m=s?[...s.matchAll(RX)]:[];if(!m.length)return s;
-  const T=[],L=m.some(x=>x[1].length>4||/^(June|July)$/.test(x[1]));let y=null;
-  for(let i=m.length-1;i>=0;i--){
-    if(m[i][2])y=+m[i][2];if(y===null)return s;
-    const n=y*12+MN.findIndex(x=>x.slice(0,3)===m[i][1].slice(0,3))+k;
-    T[i]={m:n%12,y:Math.floor(n/12),long:m[i][1].length>4||/^(June|July)$/.test(m[i][1])||(m[i][1]==="May"&&L)};
-  }
-  let c=0;
-  return s.replace(RX,()=>{const t=T[c],nx=T[c+1];c++;return(t.long?MN[t.m]:MN[t.m].slice(0,3))+(!nx||nx.y!==t.y?" "+t.y:"")});
+// how many months each book takes (.5 = half a month, 2 = two months). Unlisted books take 1 month.
+const LEN={"The Prince":.5,"1984":.5,"A Storm of Swords":2,"A Dance with Dragons":2,
+"The Metamorphosis":.5,"The Trial":.5,"White Nights":.5,"Notes from Underground":.5,
+"The Brothers Karamazov":2,"The Histories":2,"The Peloponnesian War":2,
+"The Art of War":.5,"On War":1.5,"A Knight of the Seven Kingdoms":.5,"Fire & Blood":1.5};
+const GAP={p5:1}; // 1 flex month before Phase 5 (May 2028)
+const len=b=>b.m||LEN[b.t]||(b.pg?Math.max(.5,Math.round(days(b)/15)/2):1);
+const mon=(n,l)=>{const m=MN[n%12];return l?m:m.slice(0,3)};
+const span=(a,z,l)=>{
+  const y1=Math.floor(a/12),y2=Math.floor(z/12);
+  if(a===z)return mon(a,l)+" "+y1;
+  return y1===y2?mon(a,l)+" – "+mon(z,l)+" "+y1:mon(a,l)+" "+y1+" – "+mon(z,l)+" "+y2;
+};
+function reschedule(){
+  let c=state.start!==undefined?state.start:2027*12; // January 2027
+  state.phases.forEach(p=>{
+    c+=p.g!==undefined?p.g:(GAP[p.id]||0);
+    let first=null,last=null;
+    p.b.forEach(b=>{
+      const s=c;c+=len(b);
+      const a=Math.floor(s+1e-6),z=Math.max(a,Math.ceil(c-1e-6)-1);
+      b.w=span(a,z,false);
+      if(first===null)first=a;last=z;
+    });
+    if(first!==null){p.w=span(first,last,true);p.s=span(first,last,false)}
+  });
 }
 function shift(k){
-  state.phases.forEach(p=>{
-    let any=false;
-    p.b.forEach(b=>{if(!isDone(b)){b.w=shiftLabel(b.w,k);any=true}});
-    if(any){p.w=shiftLabel(p.w,k);p.s=shiftLabel(p.s,k)}
-  });
+  state.start=(state.start!==undefined?state.start:2027*12)+k;
   persist();renderAll();
 }
 $("sh-fwd").onclick=()=>shift(1);
