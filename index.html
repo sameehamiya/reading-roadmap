@@ -124,6 +124,9 @@ main{min-width:0}
 .acts{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .mv{border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:12px;background:var(--paper);color:var(--muted);max-width:160px}
 .acts .rm{margin-top:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
+#toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast a{color:#efe3c8;text-decoration:underline;margin-left:8px}
 .ebtn{background:none;border:0;padding:0;font-size:12px;color:var(--green2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #bf-msg{font-size:13px;color:#a33;margin:10px 0 0;min-height:1em}
 .newphase{text-align:center;margin:8px 0 32px}
@@ -389,12 +392,18 @@ const find=id=>{for(const p of state.phases){const i=p.b.findIndex(b=>b.id===id)
 const isDone=b=>!!state.saved[key(b.t)];
 const todayStr=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 const sameT=(a,b)=>key(String(a||"")).toLowerCase()===key(String(b||"")).toLowerCase();
-function autoLog(k){
+function autoLog(k,d){
   const b=[...state.phases.flatMap(p=>p.b),...state.shelf].find(x=>key(x.t)===k);
   if(!b||state.log.some(e=>sameT(e.t,k)))return;
-  state.log.push({id:"l"+rid(),t:b.t,a:b.a||"",d:todayStr(),n:"",im:b.im||"",auto:1});
+  state.log.push({id:"l"+rid(),t:b.t,a:b.a||"",d:d===undefined?todayStr():d,n:"",im:b.im||"",auto:1});return true;
 }
 function unLog(k){state.log=state.log.filter(e=>!(e.auto&&sameT(e.t,k)))}
+function syncLog(){Object.keys(state.saved).forEach(k=>autoLog(k,""))} // books already completed also appear in the log
+function toast(t){
+  let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";document.body.appendChild(el)}
+  el.innerHTML=esc(t)+' <a href="#log">View log</a>';el.classList.add("show");
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),4000);
+}
 const nowT=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 const note=t=>document.querySelectorAll(".save-note").forEach(n=>{n.textContent=t});
 const cloneState=s=>JSON.parse(JSON.stringify(s));
@@ -448,7 +457,7 @@ function applyCloudState(raw){
   }catch(e){console.error("Could not read cloud roadmap:",e);note("Cloud data could not be read. Local data has been kept.");return false}
 }
 function renderAll(){
-  reschedule();
+  reschedule();syncLog();
   let n=0;
   const opts=cur=>state.phases.map((p,i)=>`<option value="${p.id}"${cur===p.id?" disabled":""}>Phase ${i+1}: ${esc(p.t)}</option>`).join("")+`<option value="shelf"${cur==="shelf"?" disabled":""}>Optional shelf</option>`;
   const card=(b,w,num)=>{
@@ -510,7 +519,7 @@ document.addEventListener("dragover",e=>{const z=zoneOf(e);if(!z||!drag)return;e
 document.addEventListener("drop",e=>{const z=zoneOf(e);if(!z||!drag)return;e.preventDefault();const t=e.target.closest(".book");move(drag,z.dataset.zone,t?t.dataset.id:null)});
 document.addEventListener("change",e=>{
   const t=e.target;
-  if(t.matches(".check input")){const k=t.dataset.book;if(t.checked){state.saved[k]=1;autoLog(k)}else{delete state.saved[k];unLog(k)}persist();update();applySearch();renderLog()}
+  if(t.matches(".check input")){const k=t.dataset.book;if(t.checked){state.saved[k]=1;if(autoLog(k))toast("Added to your reading log")}else{delete state.saved[k];unLog(k)}persist();update();applySearch();renderLog()}
   else if(t.matches(".mv")){if(t.value)move(t.closest(".book").dataset.id,t.value,null)}
   else if(t.id==="pace"){state.pace=Math.max(1,parseInt(t.value,10)||20);persist();renderAll()}
   else if(t.id==="flt")applySearch();
