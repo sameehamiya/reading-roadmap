@@ -11,7 +11,7 @@
 <style>
 :root{--ink:#14251f;--green:#1f4a39;--green2:#3a6b55;--sage:#e4ede6;--bg:#f6f4ef;--paper:#fffefb;--muted:#6a766f;--line:#e6e8e1;--gold:#b8924d;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
@@ -199,16 +199,82 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 @media(max-width:700px){.topbar-inner{padding:10px 16px}.top-actions a{display:none}.layout{padding:18px 14px 50px;gap:16px}.intro{padding:36px 26px;border-radius:20px}.phase-hero{min-height:190px;padding:24px}.phase-meta{padding:12px 20px;flex-wrap:wrap}.book-grid{grid-template-columns:1fr;padding:4px 20px 14px}.method-grid{grid-template-columns:repeat(2,1fr)}}
 @media print{.pctl,.acts,.newphase,.footer-tools,.add-panel,.rm,.save-btn,.topbar,.sidebar,.search-wrap,.intro-actions,.check{display:none!important}.layout{display:block;padding:0}body{background:#fff}.phase-section{break-inside:avoid;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* design refinement */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:16px 0 28px}
+.toolbar .search-wrap{flex:1 1 420px;margin:0}
+.toolbar .shift{margin:0}
+.search-wrap input,.search-wrap select,.shift button{height:42px;padding-top:0;padding-bottom:0;border-radius:12px}
+.shift button{padding-left:16px;padding-right:16px}
+.phasebar{position:sticky;top:61px;z-index:19;display:flex;gap:6px;overflow-x:auto;padding:8px 28px;background:rgba(246,244,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.phasebar::-webkit-scrollbar{display:none}
+.pchip{flex-shrink:0;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:500;color:#45564d;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.pchip b{font-size:11px;color:var(--green2)}
+.pchip:hover{background:var(--paper);border-color:var(--line)}
+.pchip.active{background:var(--green);color:#fff}
+.pchip.active b{color:#c9dacd}
+.phase-section{margin-bottom:38px}
+.book{grid-template-columns:108px minmax(0,1fr);gap:20px}
+.cover{height:158px}
+.info h3{font:500 22px/1.2 var(--serif)}
+.author{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--green2)}
+.note{font-size:13.5px;line-height:1.65}
+.book .cover,.book h3{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sage);color:var(--green)}
+.tag.diff-advanced{background:#efe3c8;color:#6b5320}
+.tag.st{background:none;border:1px solid var(--line);color:var(--muted)}
+.book.reading .tag.st{border-color:var(--gold);color:var(--gold)}
+.book.done .tag.st{background:var(--green);border-color:var(--green);color:#fff}
+#dt{width:min(660px,94vw);max-height:88vh;overflow:auto}
+#dt h3{font:400 30px/1.15 var(--serif);margin:4px 0 2px}
+.dt-kick{font-size:12px;letter-spacing:.1em;font-weight:500;color:var(--gold);margin:0}
+.dt-sec{margin-top:20px}
+.dt-sec h4{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green2);margin:0 0 6px}
+.dt-sec p{margin:0;font-size:14px;line-height:1.65;color:#4f5e55}
+.dt-sec select,#bf-df{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;width:100%}
+.intro h1{margin:18px 0 20px}
+.intro-stats{gap:44px;margin-top:36px}
+.stat strong{font-size:42px}
+.stat span{font-size:12.5px}
+.primary-link,.secondary-link{transition:background .2s,transform .2s,border-color .2s}
+.primary-link:hover{background:#f6ecd6;transform:translateY(-1px)}
+.secondary-link:hover{background:rgba(255,255,255,.1)}
+@media(max-width:700px){.phasebar{padding:8px 14px}.book{grid-template-columns:96px minmax(0,1fr)}.cover{height:140px}}
+@media print{.phasebar,.toolbar{display:none!important}}
+.vrm{background:none;border:0;padding:0;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:flex-start}
+.dt-list{margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#4f5e55}
+.dt-go{border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:999px;padding:2px 10px;font:500 12px var(--sans);cursor:pointer;margin-left:6px}
+.dt-go:hover{border-color:var(--green2)}
+#bf-hc{min-height:70px}
+.phase-section.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.phase-section.reveal.in{opacity:1;transform:none}
+.book .cover{transition:transform .25s ease,box-shadow .25s ease}
+.book:hover .cover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(20,37,31,.2),0 2px 4px rgba(20,37,31,.1)}
+@media print{.phase-section.reveal{opacity:1!important;transform:none!important}#vocab{break-inside:avoid}}
+.confirm-dialog .confirm-actions .confirm-ok{background:var(--green);border-color:var(--green);color:#fff}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:var(--paper);border-radius:12px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+.topbar.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.topbar.open .burger span:nth-child(2){opacity:0}
+.topbar.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1024px){
+  .burger{display:flex}
+  .top-actions{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:6px;padding:12px 20px 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,37,31,.08);max-height:calc(100vh - 70px);overflow:auto}
+  .topbar.open .top-actions{display:flex}
+  .top-actions a,.top-actions button{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:12px;font-size:14px}
+}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top"><span class="brand-mark">R</span><span>The Reading Roadmap</span></a>
-    <div class="top-actions"><a href="#add">Add a book</a><a href="#log">Reading log</a><a href="#method">Reading method</a><button type="button" onclick="window.print()">Print plan</button><button type="button" id="auth-btn">Sign in to sync</button><button type="button" class="save-btn">Save progress</button></div>
+    <div class="top-actions" id="top-actions"><a href="#add">Add a book</a><a href="#log">Reading log</a><a href="#vocab">Vocabulary</a><a href="#method">Reading method</a><button type="button" onclick="window.print()">Print plan</button><button type="button" id="auth-btn">Sign in to sync</button><button type="button" class="save-btn">Save progress</button></div>
+    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="top-actions"><span></span><span></span><span></span></button>
   </div>
   <div class="topbar-bar"><i id="top-fill"></i></div>
 </header>
+<nav class="phasebar" id="phasebar" aria-label="Reading phases"></nav>
 <div class="layout" id="top">
   <aside class="sidebar" id="side"><p class="side-label">Jump to a phase</p><div id="links"></div>
     <div class="progress-box">
@@ -234,8 +300,8 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       <div class="intro-bar"><div class="track"><i id="intro-fill"></i></div><p id="intro-caption"></p></div>
       <div class="intro-actions"><a class="primary-link" id="begin" href="#phase-1">Begin with Phase 1</a><a class="secondary-link" href="#method">How to read this plan</a></div>
     </section>
-    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below. Months update automatically when you drag and drop books.</p><div class="shift"><span>Running behind?</span><button id="sh-fwd" type="button">Push plan back 1 month</button><button id="sh-back" type="button">Pull plan forward 1 month</button></div></div>
-    <div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><select id="flt" aria-label="Filter books"><option value="">All books</option><option value="u">Unread</option><option value="c">Completed</option><option value="m">Added by me</option></select><span class="search-count" id="search-count">Showing 41 books</span></div>
+    <div class="section-heading"><h2>Your reading programme</h2><p>Choose a phase in the navigation or explore the sections below. Months update automatically when you drag and drop books.</p></div>
+    <div class="toolbar"><div class="search-wrap"><input id="book-search" type="search" placeholder="Search a book, author or topic…" aria-label="Search books"><select id="flt" aria-label="Filter books"><option value="">All books</option><option value="u">Unread</option><option value="c">Completed</option><option value="m">Added by me</option></select><span class="search-count" id="search-count">Showing 41 books</span></div><div class="shift"><span>Running behind?</span><button id="sh-fwd" type="button">Push plan back 1 month</button><button id="sh-back" type="button">Pull plan forward 1 month</button></div></div>
     <section class="add-panel" id="add">
       <h3>Add your own book</h3>
       <p>Choose the Optional shelf to keep a book outside your total, or pick a phase to count it toward your progress. Reading time is worked out from the page count and your pace.</p>
@@ -266,6 +332,16 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
       </div>
       <ul class="log-list" id="log-list"></ul>
     </section>
+    <section class="add-panel" id="vocab">
+      <h3>My vocabulary</h3>
+      <p>Save new words you meet while reading, with their meaning and the book they came from. Words linked to a book also appear in that book’s detail view.</p>
+      <div class="log-grid2" style="grid-template-columns:1fr 1fr"><input id="vc-word" placeholder="Word" aria-label="Word" autocomplete="off"><input id="vc-book" list="bk" placeholder="From which book? (optional)" aria-label="Book" autocomplete="off"></div>
+      <div class="log-grid2" style="grid-template-columns:1fr"><input id="vc-mean" placeholder="Meaning in your own words" aria-label="Meaning" autocomplete="off"></div>
+      <div class="log-grid2"><input id="vc-ex" placeholder="Sentence where you found it (optional)" aria-label="Sentence" autocomplete="off"><button class="add-btn" id="vc-add" type="button">Save word</button></div>
+      <div class="pace-row"><span id="vc-count"></span><span id="vc-msg" role="status"></span></div>
+      <div class="log-grid2" style="grid-template-columns:1fr"><input id="vc-q" type="search" placeholder="Search your words…" aria-label="Search words"></div>
+      <ul class="log-list" id="vc-list"></ul>
+    </section>
     <section class="note-panel" id="method">
       <h3>How to read each book</h3>
       <p>The aim is not to finish quickly. Use these four lenses to develop comprehension, critical thinking and independent judgement.</p>
@@ -294,6 +370,8 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 <label>Key themes<input id="pf-k" placeholder="e.g. Justice · Power · Faith" autocomplete="off"></label>
 <label>Photo link (optional)<input id="pf-i" placeholder="https://…" autocomplete="off"></label>
 <div class="pd-act"><button id="pd-del" type="button" class="danger" hidden>Delete phase</button><span></span><button id="pd-cancel" type="button">Cancel</button><button id="pd-save" type="button" class="add-btn">Save</button></div></dialog>
+<dialog id="cf" class="confirm-dialog"><h3>Are you sure?</h3><p id="cf-msg"></p><div class="confirm-actions"><button id="cf-no" type="button">Cancel</button><button id="cf-yes" type="button">Continue</button></div></dialog>
+<dialog id="dt"><div id="dt-body"></div><div class="pd-act"><span></span><button id="dt-close" type="button" class="add-btn">Close</button></div></dialog>
 <dialog id="bd"><h3>Edit book</h3>
 <label>Title<input id="bf-t" autocomplete="off"></label>
 <label>Author<input id="bf-a" autocomplete="off"></label>
@@ -301,6 +379,8 @@ dialog input,dialog textarea{display:block;width:100%;margin-top:5px;border:1px 
 <label>Months to read (for example 0.5, 1 or 2)<input id="bf-m" type="number" min="0.5" step="0.5"></label>
 <label>Number of pages<input id="bf-pg" type="number" min="1"></label>
 <label>Pages a day for this book (leave empty to use your general pace)<input id="bf-pace" type="number" min="1"></label>
+<label>Historical context<textarea id="bf-hc" rows="3"></textarea></label>
+<label>Difficulty<select id="bf-df"><option value="">Automatic</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
 <label>Cover image link (optional)<input id="bf-i" placeholder="https://…" autocomplete="off"></label>
 <p id="bf-msg" role="status"></p>
 <div class="pd-act"><span></span><button id="bd-cancel" type="button">Cancel</button><button id="bd-save" type="button" class="add-btn">Save</button></div></dialog>
@@ -369,7 +449,7 @@ const SHP=[200,200,120,165,200,400,500,350],DEFIMG="photo-1481627834876-b7833e8f
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const key=t=>t.replace(/’/g,"'"),pad=n=>String(n).padStart(2,"0"),rid=()=>Math.random().toString(36).slice(2,9);
 const SK="reading-roadmap-state-v2",CK="reading-roadmap-covers";
-const DEF=()=>{let n=0;return{u:0,pace:20,saved:{},phases:PH.map((p,i)=>({id:"p"+(i+1),t:p.t,w:p.w,s:p.s,d:p.d,k:p.k,i:p.i,b:p.b.map(b=>({id:"b"+(++n),t:b[0],a:b[1],w:b[2],n:b[3]}))})),shelf:SH.map((b,i)=>({id:"s"+(i+1),t:b[0],a:b[1],w:"Anytime",n:b[2],pg:SHP[i],est:1})),log:[]}};
+const DEF=()=>{let n=0;return{u:0,pace:20,saved:{},phases:PH.map((p,i)=>({id:"p"+(i+1),t:p.t,w:p.w,s:p.s,d:p.d,k:p.k,i:p.i,b:p.b.map(b=>({id:"b"+(++n),t:b[0],a:b[1],w:b[2],n:b[3]}))})),shelf:SH.map((b,i)=>({id:"s"+(i+1),t:b[0],a:b[1],w:"Anytime",n:b[2],pg:SHP[i],est:1})),log:[],vocab:[]}};
 let state=null,covers={};
 try{state=JSON.parse(localStorage.getItem(SK))}catch(e){}
 try{covers=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
@@ -384,7 +464,7 @@ if(!state||!state.phases){
     });
   }catch(e){}
 }
-state.log=state.log||[];
+state.log=state.log||[];state.vocab=state.vocab||[];
 const fmt=d=>d<=10?d+(d===1?" day":" days"):d<=45?"about "+Math.max(2,Math.round(d/7))+" weeks":"about "+(Math.round(d/15)/2)+" months";
 const days=b=>Math.max(1,Math.ceil((b.pg||0)/(b.pace||state.pace)));
 const imgOf=p=>/^https?:/.test(p.i)?p.i:U(p.i);
@@ -450,7 +530,7 @@ function applyCloudState(raw){
     const incoming=JSON.parse(raw.data);
     if(!validState(incoming))throw new Error("Cloud document has an invalid roadmap structure.");
     incoming.saved=incoming.saved||{};incoming.log=Array.isArray(incoming.log)?incoming.log:[];
-    incoming.pace=Math.max(1,Number(incoming.pace)||20);incoming.u=Number(raw.updated)||incoming.u||0;
+    incoming.pace=Math.max(1,Number(incoming.pace)||20);incoming.vocab=Array.isArray(incoming.vocab)?incoming.vocab:[];incoming.u=Number(raw.updated)||incoming.u||0;
     state=incoming;saveLocal();renderAll();
     note("Loaded your saved roadmap from the cloud.");
     return true;
@@ -463,20 +543,22 @@ function renderAll(){
   const card=(b,w,num)=>{
     const sh=w==="shelf",k=key(b.t),when=b.w&&b.w!=="Anytime"?b.w:(b.pg?(sh?"Optional · ":"")+fmt(days(b)):"Anytime");
     const nt=b.n||(b.c?`Added by you. ${b.est?"Estimated at "+b.pg:b.pg} pages at ${b.pace||state.pace} pages a day.`:"");
-    return `<article class="book" draggable="true" data-id="${b.id}" data-title="${esc(b.t.toLowerCase())}" data-author="${esc((b.a||"").toLowerCase())}"><div class="cover"><div class="fb"><span>${esc(b.t)}</span></div><img class="cimg" alt="Cover of ${esc(b.t)}" data-t="${esc(k)}" data-a="${esc(b.a||"")}" data-im="${esc(b.im||"")}"><span class="num">${num}</span><span class="badge">Read</span></div><div class="info"><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p><p class="when">${esc(when)}</p><p class="note">${esc(nt)}</p><label class="check"><input type="checkbox" data-book="${esc(k)}"${state.saved[k]?" checked":""}><span>Mark as completed</span></label><div class="acts"><select class="mv" aria-label="Move ${esc(b.t)}"><option value="">Move to…</option>${opts(w)}</select><button class="ebtn" type="button" data-edit="${b.id}">Edit</button><button class="rm" type="button" data-id="${b.id}">Remove</button></div></div></article>`;
+    return `<article class="book${b.st==="reading"&&!isDone(b)?" reading":""}" draggable="true" data-id="${b.id}" data-title="${esc(b.t.toLowerCase())}" data-author="${esc((b.a||"").toLowerCase())}"><div class="cover"><div class="fb"><span>${esc(b.t)}</span></div><img class="cimg" alt="Cover of ${esc(b.t)}" data-t="${esc(k)}" data-a="${esc(b.a||"")}" data-im="${esc(b.im||"")}"><span class="num">${num}</span><span class="badge">Read</span></div><div class="info"><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p><p class="when">${esc(when)}</p><div class="tags"><span class="tag diff-${diffOf(b).toLowerCase()}">${diffOf(b)}</span><span class="tag">${durText(b)}</span><span class="tag st">${statusOf(b)}</span></div><p class="note">${esc(nt)}</p><label class="check"><input type="checkbox" data-book="${esc(k)}"${state.saved[k]?" checked":""}><span>Mark as completed</span></label><div class="acts"><select class="mv" aria-label="Move ${esc(b.t)}"><option value="">Move to…</option>${opts(w)}</select><button class="ebtn" type="button" data-edit="${b.id}">Edit</button><button class="rm" type="button" data-id="${b.id}">Remove</button></div></div></article>`;
   };
-  const sec=(p,i)=>`<section class="phase-section" id="ph-${p.id}"><div class="phase-hero" style="--img:url('${esc(imgOf(p).replace(/'/g,"%27"))}')"><div class="pctl"><button type="button" data-act="up" data-id="${p.id}" aria-label="Move phase up">↑</button><button type="button" data-act="down" data-id="${p.id}" aria-label="Move phase down">↓</button><button type="button" data-act="edit" data-id="${p.id}">Edit</button></div><div class="phase-hero-content"><span class="phase-kicker">Phase ${pad(i+1)}${p.w?" · "+esc(p.w):""}</span><h2>${esc(p.t)}</h2><p>${esc(p.d||"")}</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>${esc(p.k||"")}</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="${p.id}">${p.b.map(b=>card(b,p.id,pad(++n))).join("")||'<p class="empty">Drag a book here, or use “Move to…” on any book.</p>'}</div></section>`;
+  const sec=(p,i)=>`<section class="phase-section" id="ph-${p.id}"><div class="phase-hero" style="--img:url('${esc(imgOf(p).replace(/'/g,"%27"))}')"><div class="pctl"><button type="button" data-act="up" data-id="${p.id}" aria-label="Move phase up">↑</button><button type="button" data-act="down" data-id="${p.id}" aria-label="Move phase down">↓</button><button type="button" data-act="sort" data-id="${p.id}">Sort by difficulty</button><button type="button" data-act="edit" data-id="${p.id}">Edit</button></div><div class="phase-hero-content"><span class="phase-kicker">Phase ${pad(i+1)}${p.w?" · "+esc(p.w):""}</span><h2>${esc(p.t)}</h2><p>${esc(p.d||"")}</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>${esc(p.k||"")}</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="${p.id}">${p.b.map(b=>card(b,p.id,pad(++n))).join("")||'<p class="empty">Drag a book here, or use “Move to…” on any book.</p>'}</div></section>`;
   const shelf=`<section class="phase-section" id="shelf"><div class="phase-hero" style="--img:url('${U(DEFIMG)}')"><div class="phase-hero-content"><span class="phase-kicker">Optional · Anytime</span><h2>Optional shelf</h2><p>Extra reading for a month that goes well. These don’t count toward your total until you move them into a phase.</p></div></div><div class="phase-meta"><span class="focus">Key themes</span><span>South Asian voices · Existentialism · Political thought · Thinking · Craft</span><span class="pcount"></span></div><div class="book-grid zone" data-zone="shelf">${state.shelf.map(b=>card(b,"shelf","+")).join("")||'<p class="empty">Nothing here yet. Add a book above.</p>'}</div></section>`;
-  $("links").innerHTML=state.phases.map((p,i)=>`<a class="phase-link" href="#ph-${p.id}"><span>${pad(i+1)}</span><div>${esc(p.t)}<small>${esc(p.s||p.w||"")}</small></div></a>`).join("")+`<a class="phase-link" href="#shelf"><span>+</span><div>Optional shelf<small>Anytime</small></div></a><a class="phase-link" href="#log"><span>✓</span><div>My reading log<small>Books you’ve read</small></div></a>`;
+  $("links").innerHTML=state.phases.map((p,i)=>`<a class="phase-link" href="#ph-${p.id}"><span>${pad(i+1)}</span><div>${esc(p.t)}<small>${esc(p.s||p.w||"")}</small></div></a>`).join("")+`<a class="phase-link" href="#shelf"><span>+</span><div>Optional shelf<small>Anytime</small></div></a><a class="phase-link" href="#log"><span>✓</span><div>My reading log<small>Books you’ve read</small></div></a><a class="phase-link" href="#vocab"><span>Aa</span><div>Vocabulary<small>Words you’ve learned</small></div></a>`;
+  $("phasebar").innerHTML=state.phases.map((p,i)=>`<a class="pchip" href="#ph-${p.id}"><b>${pad(i+1)}</b>${esc(p.t)}</a>`).join("")+`<a class="pchip" href="#shelf"><b>+</b>Optional shelf</a>`;
   $("app").innerHTML=state.phases.map(sec).join("")+shelf+`<div class="newphase"><button class="np" id="np" type="button">+ Create a new phase</button></div>`;
   $("ab-phase").innerHTML=state.phases.map((p,i)=>`<option value="${p.id}">Phase ${i+1}: ${esc(p.t)}</option>`).join("")+`<option value="shelf" selected>Optional shelf</option>`;
   $("pace").value=state.pace;$("ph-stat").textContent=state.phases.length;
   $("begin").href="#"+(state.phases[0]?"ph-"+state.phases[0].id:"shelf");
-  update();applySearch();renderLog();
+  update();applySearch();renderLog();renderVocab();
   document.querySelectorAll(".cimg").forEach(i=>co.observe(i));
   so&&so.disconnect();
-  so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".phase-link").forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-25% 0px -65% 0px"});
+  so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".phase-link,.pchip").forEach(l=>{const on=l.getAttribute("href")==="#"+e.target.id;l.classList.toggle("active",on);if(on&&l.classList.contains("pchip")){const bar=$("phasebar");bar.scrollTo({left:l.offsetLeft-bar.clientWidth/3,behavior:"smooth"})}})}),{rootMargin:"-25% 0px -65% 0px"});
   document.querySelectorAll(".phase-section").forEach(s=>so.observe(s));
+  document.querySelectorAll(".phase-section").forEach(s=>{if(revealed.has(s.id))s.classList.add("in");else{s.classList.add("reveal");ro.observe(s)}});
 }
 function update(){
   const books=state.phases.flatMap(p=>p.b),tot=books.length,done=books.filter(isDone).length,next=books.find(b=>!isDone(b));
@@ -567,6 +649,15 @@ function shift(k){
 }
 $("sh-fwd").onclick=()=>shift(1);
 $("sh-back").onclick=()=>shift(-1);
+// in-page confirmation (the browser's confirm() is blocked in some viewers)
+function askOk(msg,danger){
+  return new Promise(res=>{
+    const d=$("cf"),y=$("cf-yes");
+    $("cf-msg").textContent=msg;y.classList.toggle("confirm-reset",!!danger);y.classList.toggle("confirm-ok",!danger);
+    y.onclick=()=>{res(true);d.close()};$("cf-no").onclick=()=>d.close();d.onclose=()=>res(false);
+    d.showModal();
+  });
+}
 // phases
 let editing=null;
 function openPhase(id){
@@ -584,23 +675,123 @@ $("pd-save").onclick=()=>{
   $("pd").close();persist();renderAll();
 };
 $("pd-del").onclick=()=>{
-  const p=state.phases.find(x=>x.id===editing);if(!p||!confirm("Delete this phase? Its books move to the Optional shelf."))return;
-  p.b.forEach(b=>{if(!b.w)b.w="Anytime"});state.shelf.push(...p.b);state.phases=state.phases.filter(x=>x!==p);
-  $("pd").close();persist();renderAll();
+  const p=state.phases.find(x=>x.id===editing);if(!p)return;
+  $("pd").close();
+  askOk("Delete this phase? Its books move to the Optional shelf.",true).then(ok=>{
+    if(!ok||!state.phases.includes(p))return;
+    p.b.forEach(b=>{if(!b.w)b.w="Anytime"});state.shelf.push(...p.b);state.phases=state.phases.filter(x=>x!==p);
+    persist();renderAll();
+  });
 };
 document.addEventListener("click",e=>{
   const el=e.target.closest&&e.target.closest("[data-act],[data-edit],#np,.rm");if(!el)return;
   if(el.dataset.edit)return openBook(el.dataset.edit);
   if(el.id==="np")return openPhase(null);
   if(el.classList.contains("rm")){
-    const f=find(el.dataset.id);if(!f||!confirm("Remove “"+f.list[f.i].t+"” from your plan?"))return;
-    delete state.saved[key(f.list[f.i].t)];f.list.splice(f.i,1);
-    persist();return renderAll();
+    const f=find(el.dataset.id);if(!f)return;const bid=el.dataset.id;
+    askOk("Remove “"+f.list[f.i].t+"” from your plan?",true).then(ok=>{
+      const g=ok&&find(bid);if(!g)return;
+      delete state.saved[key(g.list[g.i].t)];g.list.splice(g.i,1);
+      persist();renderAll();
+    });
+    return;
   }
   const i=state.phases.findIndex(p=>p.id===el.dataset.id),act=el.dataset.act;
   if(act==="edit")return openPhase(el.dataset.id);
+  if(act==="sort"){
+    const ph=state.phases[i];if(!ph)return;
+    askOk("Sort the books in this phase from Beginner to Intermediate to Advanced? You can drag books back afterwards.").then(ok=>{
+      if(!ok||!state.phases.includes(ph))return;
+      const R={Beginner:0,Intermediate:1,Advanced:2};
+      ph.b=ph.b.map((b,x)=>[b,x]).sort((a,c)=>R[diffOf(a[0])]-R[diffOf(c[0])]||a[1]-c[1]).map(a=>a[0]);
+      persist();renderAll();
+    });
+    return;
+  }
   const j=act==="up"?i-1:i+1;if(i<0||j<0||j>=state.phases.length)return;
   [state.phases[i],state.phases[j]]=[state.phases[j],state.phases[i]];persist();renderAll();
+});
+// historical context and connections between thinkers: title -> [context, [[connection, linked book], ...]]
+const BK={};
+const K=(t,c,...n)=>{BK[t]=[c,n]};
+K("Sophie’s World","Published in Norwegian in 1991 as a novel-length introduction to Western philosophy, from the Greeks to the twentieth century.",["It walks through Plato, Aristotle, Kant and Nietzsche, so it previews much of this roadmap.","The Republic"]);
+K("The Republic","Written in Athens around 380 BCE, after Athens lost the Peloponnesian War and Socrates was executed.",["Plato’s student Aristotle later criticised his ideal state."],["Machiavelli rejects ideal rulers and writes about politics as it is.","The Prince"],["Thucydides records the war that shaped Plato’s world.","The Peloponnesian War"]);
+K("Meditations","Private notes written by the Roman emperor Marcus Aurelius during military campaigns in the 170s CE.",["He follows Stoic teachers such as Epictetus."],["Nietzsche criticised Stoic calm and living “according to nature”.","Beyond Good and Evil"]);
+K("Great Expectations","Serialised in 1860–61 in Victorian England, in a society shaped by industrial wealth and rigid class lines.",["Dickens’s other portrait of class, ambition and sacrifice.","A Tale of Two Cities"],["Dostoevsky admired Dickens’s moral realism.","Crime and Punishment"]);
+K("A Tale of Two Cities","Set in London and Paris during the French Revolution (1789–94) and written in 1859.",["A companion to Dickens’s study of ambition.","Great Expectations"],["Orwell later explored what revolutions can become.","1984"]);
+K("Twilight of the Idols","Written in 1888, shortly before Nietzsche’s mental collapse, as a short summary of his mature attack on inherited values.",["A compact way into the ideas developed in the Genealogy.","On the Genealogy of Morality"],["It attacks Socrates and Plato.","The Republic"]);
+K("Beyond Good and Evil","Published in 1886 in a Europe confident in science and progress, while Christian morals were fading.",["It challenges Plato’s belief in a single truth.","The Republic"],["Its ideas are traced historically in the Genealogy.","On the Genealogy of Morality"]);
+K("On the Genealogy of Morality","Published in 1887; asks how moral ideas such as guilt and conscience developed over history.",["It continues the critique begun in Beyond Good and Evil.","Beyond Good and Evil"],["Dostoevsky’s characters wrestle with the same moral questions.","Crime and Punishment"]);
+K("The Prince","Written in 1513 after the Medici returned to Florence, in an Italy split into rival city-states and invaded by foreign powers.",["It rejects the ideal ruler of Plato’s Republic.","The Republic"],["Orwell shows power taken to its extreme.","1984"]);
+K("1984","Published in 1949, shaped by Nazi Germany, Stalin’s USSR and Orwell’s wartime propaganda work.",["Kafka’s fear of bureaucracy is a literary ancestor.","The Trial"],["Machiavelli on power and deception.","The Prince"]);
+K("A Game of Thrones","Published in 1996; Martin drew on the Wars of the Roses (1455–87) and the Hundred Years’ War.",["It echoes Machiavelli’s lessons on power and legitimacy.","The Prince"]);
+K("A Clash of Kings","The series borrows its dynastic struggles from the Wars of the Roses.",["Machiavellian calculation in action.","The Prince"]);
+K("A Storm of Swords","Some of its most shocking events are inspired by real betrayals in medieval Scottish and English history.",["Fire & Blood gives the earlier history of the same dynasty.","Fire & Blood"]);
+K("A Feast for Crows","Shows the aftermath of war, much like the unstable years after the Wars of the Roses.",["Compare with Thucydides on how long wars weaken states.","The Peloponnesian War"]);
+K("A Dance with Dragons","Explores how a conqueror can rule foreign lands, an old problem from Rome to the Mughals.",["Compare the rulers’ struggles with The Prince.","The Prince"]);
+K("The Metamorphosis","Published in 1915 by Kafka, a German-speaking Jew in Prague, then part of Austria-Hungary.",["The same theme of alienation appears in The Trial.","The Trial"],["Dostoevsky’s underground man is another isolated mind.","Notes from Underground"]);
+K("The Trial","Written in 1914–15 and published in 1925 after Kafka’s death, in a world of growing state bureaucracy.",["Orwell’s 1984 shows the same fear in a political form.","1984"],["Kafka’s other story of isolation.","The Metamorphosis"]);
+K("White Nights","Published in 1848, when Dostoevsky was a young writer in St Petersburg, before his arrest and exile.",["An early look at the lonely dreamers of his later works.","Notes from Underground"]);
+K("Notes from Underground","Published in 1864 as a reply to Russian rationalist and utopian thinkers.",["It prepares the moral questions of Crime and Punishment.","Crime and Punishment"],["Nietzsche said Dostoevsky was the only psychologist he had learned from.","Twilight of the Idols"]);
+K("Crime and Punishment","Published in 1866 in a St Petersburg of poverty and new radical ideas.",["It continues the themes of Notes from Underground.","Notes from Underground"],["Raskolnikov’s idea of the “extraordinary man” can be set beside Nietzsche.","On the Genealogy of Morality"]);
+K("The Brothers Karamazov","Published in 1879–80, Dostoevsky’s last novel, written as Russia debated faith, reform and revolution.",["It develops guilt and conscience from Crime and Punishment.","Crime and Punishment"],["Camus and Frankl later wrote on suffering and meaning.","The Myth of Sisyphus"]);
+K("India: A History","A survey of the subcontinent from early civilisations to modern India.",["It sets the scene for the Company’s rise in The Anarchy.","The Anarchy"]);
+K("The Anarchy","Covers 1599–1803, as the East India Company grew from a trading firm into a ruler after Mughal power declined.",["The story leads to the 1857 revolt in The Last Mughal.","The Last Mughal"]);
+K("The Last Mughal","Focuses on Delhi and the 1857 uprising, which ended Mughal rule and Company control.",["It follows the Company’s rise in The Anarchy.","The Anarchy"],["Colonial rule shaped the politics in The Struggle for Pakistan.","The Struggle for Pakistan"]);
+K("The Struggle for Pakistan","Covers Muslim politics and the creation of Pakistan in 1947, by the historian Ayesha Jalal.",["Jalal’s earlier study of Jinnah is The Sole Spokesman.","The Sole Spokesman"],["Compare with the narrative in Freedom at Midnight.","Freedom at Midnight"]);
+K("The Sole Spokesman","Published in 1985; argues about Jinnah’s aims in the 1940s and the Cabinet Mission Plan of 1946.",["Read it with The Struggle for Pakistan.","The Struggle for Pakistan"]);
+K("Freedom at Midnight","Published in 1975; a popular narrative of the last year of British India and Partition in 1947.",["A popular account. Check it against Jalal’s academic work.","The Sole Spokesman"]);
+K("The Histories","Written in the fifth century BCE; Herodotus is often called the “father of history” for his account of the Greco-Persian Wars.",["Thucydides later set a stricter standard of evidence.","The Peloponnesian War"]);
+K("The Peloponnesian War","Covers the war between Athens and Sparta (431–404 BCE), written by an Athenian general who lived through it.",["Plato’s Republic was written in its aftermath.","The Republic"],["Compare his method with Herodotus.","The Histories"]);
+K("The Art of War","Traditionally attributed to Sun Tzu in China’s Spring and Autumn period, though scholars debate its date.",["Clausewitz stresses uncertainty where Sun Tzu stresses planning.","On War"]);
+K("On War","Written by the Prussian officer Carl von Clausewitz after the Napoleonic Wars and published in 1832, after his death.",["Contrast with Sun Tzu’s focus on winning without fighting.","The Art of War"],["Thucydides also shows war as politics.","The Peloponnesian War"]);
+K("A Knight of the Seven Kingdoms","A prequel of short stories set about a century before A Game of Thrones.",["It belongs to the same history told in Fire & Blood.","Fire & Blood"]);
+K("Fire & Blood","Presented as a history written by an in-world scholar about the Targaryen dynasty.",["Read it as a fictional chronicle, like the old historians.","The Histories"],["Machiavelli on succession and legitimacy.","The Prince"]);
+
+// difficulty, duration and status
+const DIFF={};
+["Sophie’s World","1984","A Game of Thrones","A Clash of Kings","A Storm of Swords","A Feast for Crows","A Dance with Dragons","Great Expectations","A Tale of Two Cities","A Knight of the Seven Kingdoms","Fire & Blood","The Metamorphosis","White Nights","Freedom at Midnight","Toba Tek Singh","Man’s Search for Meaning","The Art of War","How to Read a Book","The Pragmatic Programmer"].forEach(t=>DIFF[t]="Beginner");
+["The Republic","Beyond Good and Evil","On the Genealogy of Morality","The Brothers Karamazov","Notes from Underground","The Trial","The Histories","The Peloponnesian War","On War","The Struggle for Pakistan","The Sole Spokesman","The Reconstruction of Religious Thought in Islam","The Muqaddimah"].forEach(t=>DIFF[t]="Advanced");
+const diffOf=b=>b.df||DIFF[b.t]||"Intermediate";
+const durText=b=>{const m=len(b);return m<1?"about 2 weeks":m===1?"1 month":(m%1?m:Math.round(m))+" months"};
+const statusOf=b=>isDone(b)?"Completed":b.st==="reading"?"Reading":"Not started";
+function setStatus(b,v){
+  const k=key(b.t);
+  if(v==="done"){state.saved[k]=1;b.st="";autoLog(k)}
+  else{delete state.saved[k];unLog(k);b.st=v==="reading"?"reading":""}
+}
+// book details
+const QS=["What is the author’s central argument?","Which idea surprised or challenged you most?","What do you disagree with, and why?","How does this connect to other books you have read?","What will you think or do differently now?"];
+function openDetail(id){
+  const f=find(id);if(!f)return;const b=f.list[f.i];$("dt").dataset.id=id;
+  const ph=state.phases.find(p=>p.b.includes(b)),pi=state.phases.indexOf(ph);
+  const why=ph?"Part of Phase "+(pi+1)+", “"+ph.t+"”. "+(ph.d||""):"An optional companion read, outside your main phases.";
+  const st=isDone(b)?"done":b.st==="reading"?"reading":"",rf=b.rf||[];
+  const info=BK[b.t]||[],ctx=b.hc||info[0]||"",cn=info[1]||[],vw=(state.vocab||[]).filter(v=>sameT(v.b,b.t)),all=[...state.phases.flatMap(p=>p.b),...state.shelf];
+  const extra=(ctx?`<div class="dt-sec"><h4>Historical context</h4><p>${esc(ctx)}</p></div>`:"")
+   +(cn.length?`<div class="dt-sec"><h4>Connected thinkers and ideas</h4><ul class="dt-list">${cn.map(c=>`<li>${esc(c[0])}${c[1]&&all.some(x=>x.t===c[1])?` <button type="button" class="dt-go" data-go="${esc(c[1])}">Open: ${esc(c[1])}</button>`:""}</li>`).join("")}</ul></div>`:"")
+   +(vw.length?`<div class="dt-sec"><h4>Vocabulary from this book</h4><ul class="dt-list">${vw.map(v=>`<li><b>${esc(v.w)}</b>${v.m?": "+esc(v.m):""}</li>`).join("")}</ul></div>`:"");
+  $("dt-body").innerHTML=`<p class="dt-kick">${esc(ph?"Phase "+pad(pi+1)+" · "+ph.t:"Optional shelf")}</p><h3>${esc(b.t)}</h3><p class="author">${esc(b.a||"Your pick")}</p>
+<div class="tags"><span class="tag diff-${diffOf(b).toLowerCase()}">${diffOf(b)}</span><span class="tag">${durText(b)}</span><span class="tag">${esc(b.w||"Anytime")}</span></div>
+<div class="dt-sec"><h4>Overview</h4><p>${esc(b.n||"No overview yet. Use Edit on the book card to add one.")}</p></div>
+<div class="dt-sec"><h4>Why it is in your roadmap</h4><p>${esc(why)}</p></div>
+${extra}<div class="dt-sec"><h4>Reading status</h4><select id="dt-st"><option value=""${st===""?" selected":""}>Not started</option><option value="reading"${st==="reading"?" selected":""}>Reading</option><option value="done"${st==="done"?" selected":""}>Completed</option></select></div>
+<div class="dt-sec"><h4>Personal reading notes</h4><textarea id="dt-notes" rows="4" placeholder="Passages, ideas, questions…">${esc(b.rn||"")}</textarea></div>
+<div class="dt-sec"><h4>Reflections</h4>${QS.map((q,i)=>`<label>${i+1}. ${q}<textarea class="dt-rf" data-i="${i}" rows="2">${esc(rf[i]||"")}</textarea></label>`).join("")}</div>`;
+  if(!$("dt").open)$("dt").showModal();
+}
+$("dt-close").onclick=()=>$("dt").close();
+$("dt").addEventListener("click",e=>{const g=e.target.closest&&e.target.closest(".dt-go");if(!g)return;const b=[...state.phases.flatMap(p=>p.b),...state.shelf].find(x=>x.t===g.dataset.go);if(b)openDetail(b.id)});
+$("dt").addEventListener("change",e=>{
+  const f=find($("dt").dataset.id);if(!f)return;const b=f.list[f.i],t=e.target;
+  if(t.id==="dt-st"){setStatus(b,t.value);persist();renderAll()}
+  else if(t.id==="dt-notes"){b.rn=t.value.trim();persist()}
+  else if(t.matches(".dt-rf")){b.rf=b.rf||[];b.rf[+t.dataset.i]=t.value.trim();persist()}
+});
+document.addEventListener("click",e=>{
+  const c=e.target.closest&&e.target.closest(".book");
+  if(!c||e.target.closest("button,input,select,label,a,textarea"))return;
+  openDetail(c.dataset.id);
 });
 // edit a book
 let editBook=null;
@@ -608,7 +799,7 @@ function openBook(id){
   const f=find(id);if(!f)return;const b=f.list[f.i];editBook=id;
   $("bf-t").value=b.t;$("bf-a").value=b.a||"";$("bf-n").value=b.n||"";
   $("bf-m").value=len(b);$("bf-m").dataset.orig=String(len(b));
-  $("bf-pg").value=b.pg||"";$("bf-pace").value=b.pace||"";$("bf-i").value=b.im||"";
+  $("bf-pg").value=b.pg||"";$("bf-pace").value=b.pace||"";$("bf-i").value=b.im||"";$("bf-df").value=b.df||"";$("bf-hc").value=b.hc||(BK[b.t]?BK[b.t][0]:"");
   $("bf-msg").textContent="";$("bd").showModal();
 }
 $("bd-cancel").onclick=()=>$("bd").close();
@@ -621,7 +812,7 @@ $("bd-save").onclick=()=>{
   else if(b.m===undefined&&LEN[b.t])b.m=LEN[b.t]; // keep the timing if the title changes
   b.t=t;b.a=$("bf-a").value.trim();b.n=$("bf-n").value.trim();
   pg?b.pg=pg:delete b.pg;if(pg)b.est=0;
-  pace?b.pace=pace:delete b.pace;
+  pace?b.pace=pace:delete b.pace;$("bf-df").value?b.df=$("bf-df").value:delete b.df;{const hc=$("bf-hc").value.trim();hc?b.hc=hc:delete b.hc}
   /^https?:\/\//.test(v)?b.im=v:delete b.im;
   if(old!==key(t)&&state.saved[old]){delete state.saved[old];state.saved[key(t)]=1}
   $("bd").close();persist();renderAll();
@@ -795,6 +986,27 @@ importFile.addEventListener("change",async()=>{
   finally{importFile.value=""}
 });
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lrm");if(!b)return;state.log=state.log.filter(x=>x.id!==b.dataset.lid);persist();renderLog()});
+// vocabulary tracker
+function renderVocab(){
+  state.vocab=state.vocab||[];
+  const q=$("vc-q").value.trim().toLowerCase(),n=state.vocab.length;
+  const L=state.vocab.filter(v=>!q||(v.w+" "+(v.m||"")+" "+(v.b||"")).toLowerCase().includes(q));
+  $("vc-count").textContent=n+(n===1?" word":" words")+" saved";
+  $("vc-list").innerHTML=L.map(v=>`<li><div class="lbody"><b>${esc(v.w)}</b>${v.b?`<span class="la">${esc(v.b)}</span>`:""}<span class="ld">${v.d?new Date(v.d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""}</span>${v.m?`<p>${esc(v.m)}</p>`:""}${v.s?`<p><i>“${esc(v.s)}”</i></p>`:""}</div><button class="vrm" type="button" data-vid="${v.id}">Remove</button></li>`).join("")||'<li class="lempty">No words yet.</li>';
+}
+function addWord(){
+  const w=$("vc-word").value.trim();if(!w){$("vc-msg").textContent="Enter the word first.";return}
+  state.vocab=state.vocab||[];
+  state.vocab.unshift({id:"v"+rid(),w,m:$("vc-mean").value.trim(),b:$("vc-book").value.trim(),s:$("vc-ex").value.trim(),d:todayStr()});
+  ["vc-word","vc-mean","vc-book","vc-ex"].forEach(i=>{$(i).value=""});
+  $("vc-msg").textContent="Saved.";persist();renderVocab();
+}
+$("vc-add").addEventListener("click",addWord);
+["vc-word","vc-mean","vc-book","vc-ex"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")addWord()}));
+$("vc-q").addEventListener("input",renderVocab);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vrm");if(!b)return;state.vocab=(state.vocab||[]).filter(x=>x.id!==b.dataset.vid);persist();renderVocab()});
+// subtle phase animation: each phase fades in the first time it scrolls into view
+const revealed=new Set(),ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealed.add(e.target.id);ro.unobserve(e.target)}}),{threshold:.06});
 // covers
 function setCover(img,id){img.onload=()=>img.classList.add("ok");img.src="https://covers.openlibrary.org/b/id/"+id+"-M.jpg"}
 const co=new IntersectionObserver(es=>es.forEach(async e=>{
@@ -907,6 +1119,15 @@ authBtn.addEventListener("click",async()=>{
   }finally{authBtn.disabled=false}
 });
 {const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("lg-date").value=d.toISOString().slice(0,10)}
+{
+  const tb=document.querySelector(".topbar"),bg=$("burger");
+  const setMenu=o=>{tb.classList.toggle("open",o);bg.setAttribute("aria-expanded",String(o));bg.setAttribute("aria-label",o?"Close menu":"Open menu")};
+  bg.addEventListener("click",()=>setMenu(!tb.classList.contains("open")));
+  $("top-actions").addEventListener("click",e=>{if(e.target.closest("a,button:not(.save-btn)"))setMenu(false)});
+  document.addEventListener("click",e=>{if(!tb.contains(e.target))setMenu(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+  window.addEventListener("resize",()=>{if(window.innerWidth>1024)setMenu(false)});
+}
 renderAll();initCloud();
 </script>
 </body>
